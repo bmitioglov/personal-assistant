@@ -55,6 +55,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 .grid div{background:var(--bg);padding:12px 14px}
 .grid dt{font-size:13px;color:var(--mute)}
 .grid dd{margin:2px 0 0;font-weight:600}
+.how{margin-top:18px;padding:16px 18px;border-radius:14px;border:2px solid var(--ink)}
+.how h3{font-size:18px;margin:0 0 8px}
+.how ol{margin:0;padding-left:22px}.how li{margin-bottom:5px}
+.how .ex{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
 .notes{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .notes li{padding:10px 14px;border-left:3px solid var(--line);background:var(--chip);border-radius:0 10px 10px 0}
 .notes li.w{border-color:var(--warnink);background:var(--warn);color:var(--warnink);font-weight:500}
@@ -114,6 +118,7 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
     </div>
   </section>
   <section class="det">
+    <div class="how" id="how"></div>
     <dl class="grid" id="spec"></dl>
     <ul class="notes" id="notes"></ul>
   </section>
@@ -277,7 +282,26 @@ function render() {
     ...r.notes.map((t) => ['', t]), ...r.tips.map((t) => ['', t]),
   ];
   $('notes').innerHTML = items.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('');
+  how(r, fl, bias);
   dof(r.N);
+}
+
+function how(r, fl, bias) {
+  const tgt = E.fmtStops(bias), t = r.text;
+  const steps = fl ? [
+    `Поставь все три значения: <b>${esc(t.N)} · ${esc(t.t)} · ${esc(t.iso)}</b>.`,
+    'ISO со вспышкой <b>не подгоняй по шкале</b>: шкала видит только свет без вспышки, лицо осветит вспышка сама.',
+    'Сделай пробный кадр. Лицо тёмное — поправка вспышки в плюс (+1/3, +2/3), пересвечено — в минус.',
+    'Фон слишком тёмный — сделай выдержку длиннее (но не дольше 1/30 с рук) или подними ISO на ступень.',
+  ] : [
+    `Поставь все три значения: <b>${esc(t.N)} · ${esc(t.t)} · ${esc(t.iso)}</b>.`,
+    `Посмотри на шкалу экспозиции внизу видоискателя: метка должна стоять на <b>${esc(tgt)}</b>.`,
+    'Ушла влево (в минус) — кадр будет темнее: <b>подними ISO</b>. Ушла вправо (в плюс) — <b>опусти ISO</b>. Крути, пока не встанет на место.',
+    'Диафрагму и выдержку не трогай — они отвечают за размытие фона и отсутствие смаза.',
+    'Сделай пробный кадр и глянь гистограмму. ISO уже 100, а метка всё ещё в плюсе — сделай выдержку короче.',
+  ];
+  const ex = fl ? '' : `<p class="ex">Пример: метка на −1 при ${esc(t.iso)} — ставь ISO ${r.iso * 2 <= 25600 ? r.iso * 2 : r.iso}, метка встанет на 0.</p>`;
+  $('how').innerHTML = `<h3>Как пользоваться этими цифрами</h3><ol>${steps.map((x) => `<li>${x}</li>`).join('')}</ol>${ex}`;
 }
 
 function dof(cur) {
