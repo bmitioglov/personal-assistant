@@ -93,7 +93,7 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
   <h1>Шпаргалка M-режима</h1>
-  <p class="lead">Canon EOS RP, 50mm f/1.8 и вспышка EL-100. Выбери свет и сюжет — получишь стартовые диафрагму, выдержку и ISO. Сделай пробный кадр и подстрой ISO по гистограмме.</p>
+  <p class="lead">Canon EOS RP, 50mm f/1.8 и вспышка EL-100. Выбери свет и сюжет — получишь стартовые aperture, shutter speed и ISO. Сделай пробный кадр и подстрой ISO по histogram.</p>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap top">
@@ -101,7 +101,7 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
     <svg id="sky" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
     <div class="lcd">
       <div class="read"><span id="rN">f/2</span><span id="rT">1/250</span><span id="rI">ISO 400</span></div>
-      <div class="scale"><span>Шкала</span><div class="ticks" id="ticks"></div><span id="bias">0</span></div>
+      <div class="scale"><span>Exposure</span><div class="ticks" id="ticks"></div><span id="bias">0</span></div>
       <div class="flags" id="flags"></div>
     </div>
   </div>
@@ -128,30 +128,30 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
   <div>
     <h2>Настрой камеру один раз</h2>
     <ol>
-      <li>Режим <b>M</b> на диске. Верхний диск у спуска — выдержка, задний диск — диафрагма.</li>
-      <li>Кольцо на объективе — переключи в CONTROL и назначь на <b>ISO</b>: тогда выдержка, диафрагма и ISO под тремя пальцами (<a href="#g-ring">как</a>).</li>
-      <li>Качество — <b>RAW</b> (или RAW+JPEG): баланс белого и ±1 ступень экспозиции исправишь потом.</li>
+      <li>Режим <b>M</b> на диске. Верхний диск у спуска — shutter speed, задний диск — aperture.</li>
+      <li>Кольцо на объективе — переключи в CONTROL и назначь на <b>ISO</b>: тогда shutter speed, aperture и ISO под тремя пальцами (<a href="#g-ring">как</a>).</li>
+      <li>Качество — <b>RAW</b> (или RAW+JPEG): white balance и ±1 ступень экспозиции исправишь потом.</li>
       <li>Автофокус: <b>Лицо+трекинг</b>, <b>Автофокус по глазам — вкл</b>.</li>
-      <li>Выведи <b>гистограмму</b> кнопкой INFO (<a href="#g-hist">что это</a>) и включи предупреждение о пересвете.</li>
-      <li>Шумоподавление при высоких ISO — стандартное; при длительной выдержке — авто.</li>
-      <li>Для вспышки: меню «Управление вспышкой» → E-TTL II, оценочный замер вспышки.</li>
+      <li>Выведи <b>histogram</b> кнопкой INFO (<a href="#g-hist">что это</a>) и включи предупреждение о пересвете.</li>
+      <li>Шумоподавление при высоких ISO — стандартное; для long exposure — авто.</li>
+      <li>Для вспышки: меню «Управление вспышкой» → E-TTL II, flash metering — оценочный.</li>
     </ol>
   </div>
   <div>
     <h2>Три правила</h2>
     <ul>
-      <li><b>Выдержка с рук</b> на 50 мм — не длиннее <b>1/100</b> (26 Мп показывают дрожание раньше, чем пленочное правило 1/50). Стабилизатора нет ни в камере, ни в объективе.</li>
-      <li><b>Диафрагма</b> решает, что резко: f/1.8–2.8 — один человек и размытый фон, f/5.6 — группа и улица, f/8 — пейзаж.</li>
+      <li><b>Shutter speed с рук</b> на 50 мм — не длиннее <b>1/100</b> (26 Мп показывают дрожание раньше, чем пленочное правило 1/50). Стабилизатора нет ни в камере, ни в объективе.</li>
+      <li><b>Aperture</b> решает, что резко: f/1.8–2.8 — один человек и размытый фон, f/5.6 — группа и улица, f/8 — пейзаж.</li>
       <li><b>ISO</b> — последнее, что трогаешь. На RP до 3200 чисто, 6400 — приемлемо, 12800 — только если иначе никак.</li>
-      <li>Шкала экспозиции в видоискателе на <b>0</b> — норма. Пересвеченное небо не вернуть, тени из RAW вытягиваются — при сомнении снимай на 1/3 темнее.</li>
+      <li>Exposure scale в видоискателе на <b>0</b> — норма. Пересвеченное небо не вернуть, тени из RAW вытягиваются — при сомнении снимай на 1/3 темнее.</li>
     </ul>
   </div>
   <div>
     <h2>EL-100 за минуту</h2>
     <ul>
-      <li>Режим <b>E-TTL</b>: вспышка сама меряет мощность. Ярче/темнее — кнопкой поправки (FEC), а не диафрагмой.</li>
+      <li>Режим <b>E-TTL</b>: вспышка сама меряет мощность. Ярче/темнее — кнопкой поправки (FEC), а не aperture.</li>
       <li>Ведущее число 26: при ISO 100 и f/2.8 прямой свет достаёт ≈9 м. Каждое удвоение ISO даёт ×1,4 к дальности.</li>
-      <li>Синхронизация RP — <b>1/180</b>. Короче (на солнце, на открытой диафрагме) — только в <b>HSS</b>, и мощность падает в разы.</li>
+      <li>Синхронизация RP — <b>1/180</b>. Короче (на солнце, на открытой aperture) — только в <b>HSS</b>, и мощность падает в разы.</li>
       <li>Дома всегда отражай: голову вверх-назад в белый потолок или стену. Прямо в лицо — плоско и с красными глазами.</li>
       <li>В M-режиме ставь ISO вручную: авто-ISO со вспышкой непредсказуемо.</li>
       <li>Видоискатель со вспышкой может показывать темнее, чем будет: смотри на готовый кадр.</li>
@@ -166,8 +166,8 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
 </div></section>
 
 <section class="band ref"><div class="wrap">
-  <h2>Глубина резкости 50 мм</h2>
-  <p class="sm" style="margin-top:-6px">Что будет резким при фокусе на расстоянии слева (полный кадр). Выделена текущая диафрагма.</p>
+  <h2>Depth of field (DOF) 50 мм</h2>
+  <p class="sm" style="margin-top:-6px">Что будет резким при фокусе на расстоянии слева (полный кадр). Выделена текущая aperture.</p>
   <div class="scroll"><table id="dof"></table></div>
 </div></section>
 
@@ -175,9 +175,9 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
   <div>
     <h2>Если кадр…</h2>
     <ul>
-      <li><b>Смазан целиком</b> — дрожь рук: выдержку короче (1/125+), ISO выше.</li>
+      <li><b>Смазан целиком</b> — дрожь рук: shutter speed короче (1/125+), ISO выше.</li>
       <li><b>Смазан только человек</b> — движение: 1/500 и Servo-фокус.</li>
-      <li><b>Резкое не там</b> — на f/1.8 ГРИП мала: прикрой до f/2.8 или проверь точку фокуса.</li>
+      <li><b>Резкое не там</b> — на f/1.8 DOF мала: прикрой до f/2.8 или проверь точку фокуса.</li>
       <li><b>Шумный</b> — недоэкспонирован и вытянут: лучше сразу правильный ISO, чем «поднять в редакторе».</li>
     </ul>
   </div>
@@ -252,9 +252,9 @@ function render() {
   const r = E.compute(st.light, st.sit, { flash: st.flash, tripod: st.tripod });
   $('lights').innerHTML = E.LIGHTS.map((l) => `<button type="button" data-l="${l.id}" aria-pressed="${l.id === st.light}">${esc(l.name)}<small>${esc(l.sub)}</small></button>`).join('');
   $('sits').innerHTML = E.SITS.map((s) => `<button type="button" data-s="${s.id}" aria-pressed="${s.id === st.sit}">${esc(s.name)}<small>${esc(s.sub)}</small></button>`).join('');
-  $('rN').innerHTML = `${esc(r.text.N)}<small>диафрагма</small>`;
-  $('rT').innerHTML = `${esc(r.text.t)}<small>выдержка</small>`;
-  $('rI').innerHTML = `${esc(r.text.iso)}<small>чувствительность</small>`;
+  $('rN').innerHTML = `${esc(r.text.N)}<small>aperture</small>`;
+  $('rT').innerHTML = `${esc(r.text.t)}<small>shutter speed</small>`;
+  $('rI').innerHTML = `${esc(r.text.iso)}<small>ISO</small>`;
   $('sky').innerHTML = sky(st.light);
   const fl = r.flash && !r.flash.off ? r.flash : null;
   const bias = fl ? 0 : r.bias;
@@ -271,8 +271,8 @@ function render() {
   flags.push(['', r.wb.split(' (')[0].split(' —')[0]]);
   $('flags').innerHTML = flags.map(([c, t]) => `<span class="${c}">${esc(t)}</span>`).join('');
   const spec = [
-    ['Баланс белого', r.wb, 'wb'], ['Автофокус', r.af, 'af'], ['Режим съёмки', r.drive, 'drive'],
-    ['Замер', r.meter, 'meter'], ['Шкала экспозиции', `метку на ${E.fmtStops(bias)} — подгоняй ISO`, 'scale'],
+    ['White balance', r.wb, 'wb'], ['AF', r.af, 'af'], ['Drive mode', r.drive, 'drive'],
+    ['Metering', r.meter, 'meter'], ['Exposure scale', `метку на ${E.fmtStops(bias)} — подгоняй ISO`, 'scale'],
   ];
   if (fl) spec.push(['Вспышка', `E-TTL, поправка ${fl.fec}`, 'flash'], ['Голова вспышки', fl.head], ['Дальность', fl.reach]);
   $('spec').innerHTML = spec.map(([k, v, g]) => `<div><dt>${g ? `<a href="#g-${g}">${esc(k)} — что это?</a>` : esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
@@ -290,15 +290,15 @@ function how(r, fl, bias) {
   const tgt = E.fmtStops(bias), t = r.text;
   const steps = fl ? [
     `Поставь все три значения: <b>${esc(t.N)} · ${esc(t.t)} · ${esc(t.iso)}</b>.`,
-    'ISO со вспышкой <b>не подгоняй по шкале</b>: шкала видит только свет без вспышки, лицо осветит вспышка сама.',
+    'ISO со вспышкой <b>не подгоняй по exposure scale</b>: exposure scale видит только свет без вспышки, лицо осветит вспышка сама.',
     'Сделай пробный кадр. Лицо тёмное — поправка вспышки в плюс (+1/3, +2/3), пересвечено — в минус.',
-    'Фон слишком тёмный — сделай выдержку длиннее (но не дольше 1/30 с рук) или подними ISO на ступень.',
+    'Фон слишком тёмный — сделай shutter speed длиннее (но не дольше 1/30 с рук) или подними ISO на ступень.',
   ] : [
     `Поставь все три значения: <b>${esc(t.N)} · ${esc(t.t)} · ${esc(t.iso)}</b>.`,
-    `Посмотри на шкалу экспозиции внизу видоискателя: метка должна стоять на <b>${esc(tgt)}</b>.`,
+    `Посмотри на exposure scale внизу видоискателя: метка должна стоять на <b>${esc(tgt)}</b>.`,
     'Ушла влево (в минус) — кадр будет темнее: <b>подними ISO</b>. Ушла вправо (в плюс) — <b>опусти ISO</b>. Крути, пока не встанет на место.',
-    'Диафрагму и выдержку не трогай — они отвечают за размытие фона и отсутствие смаза.',
-    'Сделай пробный кадр и глянь гистограмму. ISO уже 100, а метка всё ещё в плюсе — сделай выдержку короче.',
+    'Aperture и shutter speed не трогай — они отвечают за размытие фона и отсутствие смаза.',
+    'Сделай пробный кадр и глянь histogram. ISO уже 100, а метка всё ещё в плюсе — сделай shutter speed короче.',
   ];
   const ex = fl ? '' : `<p class="ex">Пример: метка на −1 при ${esc(t.iso)} — ставь ISO ${r.iso * 2 <= 25600 ? r.iso * 2 : r.iso}, метка встанет на 0.</p>`;
   $('how').innerHTML = `<h3>Как пользоваться этими цифрами</h3><ol>${steps.map((x) => `<li>${x}</li>`).join('')}</ol>${ex}`;
