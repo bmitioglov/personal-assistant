@@ -62,6 +62,7 @@ on your own machine with normal internet access sidesteps this entirely — see
 | `.claude/settings.json` | Scoped permission allowlist so an unattended `claude -p` run can operate without prompting, and can't accidentally send email itself. |
 | `SETUP.md` | Step-by-step setup from scratch. |
 | `ARCHITECTURE.md` | Design deep-dive: why local, the fallback flow, gotchas. |
+| `photography/` | Manual-mode photo cheat sheet (Canon EOS RP + 50mm + EL-100): exposure engine, interactive page, generated tables. See `photography/README.md`. |
 
 `briefing.py` modes: `--self-test` (check IMAP+SMTP+ICS), `--collect` (JSON snapshot of
 today + next 7 days + unread, for the reasoning layer), `--send-input` (send a

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шпаргалка M-режима</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool: pick light + subject, read settings like the camera's own display
+   IDEA the EOS viewfinder info strip: big condensed digits, an exposure scale, black glass
+   PICTURE a sky scene for the chosen light with the live readout set into it
+   COLOUR white / near-black ground, LCD black panel, signal red accent, sky colours of the scene
+   TYPE Barlow Condensed for readouts + Barlow for text
+   LAYOUT laptop: controls left, scene+readout right; phone: title, readout, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#141414,#ecebe8);--mute:light-dark(#5d6168,#9a9ea6);--line:light-dark(#e3e3e0,#26282c);--chip:light-dark(#f2f2f0,#1b1c1f);--red:light-dark(#d02a1e,#ff5546);--lcd:#0c0d0e;--lcdink:#f4f3ee;--warn:light-dark(#fff3e6,#2a1c10);--warnink:light-dark(#8a3b00,#ffb877)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(32px,4.4vw,46px)/1.05 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+h2{font:600 30px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);grid-template-areas:"c s" "c d";gap:0 28px;align-items:start}
+.ctl{grid-area:c}.scene{grid-area:s}.det{grid-area:d}
+.lbl{font-weight:600;font-size:15px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.chips button{font:500 15px/1.15 Barlow,sans-serif;min-height:44px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;text-align:left}
+.chips button small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.chips button:hover{border-color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed=true] small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tog{display:flex;gap:8px;flex-wrap:wrap}
+.tog label{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500;background:var(--chip)}
+.tog input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.scene{position:relative;border-radius:16px;overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;background:#334}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.lcd{position:relative;margin:14px;background:color-mix(in srgb,var(--lcd) 92%,transparent);color:var(--lcdink);border-radius:12px;padding:16px 18px 14px;backdrop-filter:blur(4px)}
+.read{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:6px 18px;font:600 clamp(40px,6.4vw,72px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read span small{display:block;font:500 13px/1.3 Barlow,sans-serif;color:#a8abb0;margin-top:4px}
+.scale{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:13px;color:#c9cbce}
+.ticks{flex:1;position:relative;height:26px;border-bottom:1px solid #5b5e63}
+.ticks i{position:absolute;bottom:0;width:1px;height:8px;background:#8b8e93}
+.ticks i.m{height:14px;background:#d7d8da}
+.ticks b{position:absolute;bottom:-9px;width:0;height:0;border:7px solid transparent;border-bottom-color:var(--red);transform:translateX(-7px);transition:left .35s}
+.ticks em{position:absolute;top:-4px;font:500 12px Barlow;font-style:normal;transform:translateX(-50%);color:#9ea1a6}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.flags span{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:#26282b;color:#e8e8e6}
+.flags span.r{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px}
+.grid div{background:var(--bg);padding:12px 14px}
+.grid dt{font-size:13px;color:var(--mute)}
+.grid dd{margin:2px 0 0;font-weight:600}
+.notes{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.notes li{padding:10px 14px;border-left:3px solid var(--line);background:var(--chip);border-radius:0 10px 10px 0}
+.notes li.w{border-color:var(--warnink);background:var(--warn);color:var(--warnink);font-weight:500}
+.notes li.f{border-color:var(--red)}
+.ref{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 36px}
+.cols ul,.cols ol{margin:0;padding-left:20px}
+.cols li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--mute);font-weight:600}
+td.on{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:600}
+.sm{font-size:14px;color:var(--mute);margin-top:8px}
+kbd{font:600 13px Barlow;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "c" "d"}.scene{min-height:300px;margin-bottom:20px}}
+@media(max-width:600px){.lcd{margin:10px;padding:12px}.read{font-size:clamp(34px,11vw,48px)}.grid{grid-template-columns:minmax(0,1fr)}.scene{position:sticky;top:0;z-index:2;min-height:0;padding-top:36px;border-radius:0 0 14px 14px;margin:0 calc(-1 * max(4vw,16px))}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.ticks b{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+  <h1>Шпаргалка M-режима</h1>
+  <p class="lead">Canon EOS RP, 50mm f/1.8 и вспышка EL-100. Выбери свет и сюжет — получишь стартовые диафрагму, выдержку и ISO. Сделай пробный кадр и подстрой ISO по гистограмме.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap top">
+  <div class="scene" aria-live="polite">
+    <svg id="sky" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="lcd">
+      <div class="read"><span id="rN">f/2</span><span id="rT">1/250</span><span id="rI">ISO 400</span></div>
+      <div class="scale"><span>Шкала</span><div class="ticks" id="ticks"></div><span id="bias">0</span></div>
+      <div class="flags" id="flags"></div>
+    </div>
+  </div>
+  <section class="ctl" aria-label="Выбор">
+    <p class="lbl">Свет и время дня</p>
+    <div class="chips" id="lights"></div>
+    <p class="lbl">Что снимаешь</p>
+    <div class="chips" id="sits"></div>
+    <div class="tog">
+      <label><input type="checkbox" id="flash"> Вспышка EL-100</label>
+      <label><input type="checkbox" id="tripod"> Штатив</label>
+    </div>
+  </section>
+  <section class="det">
+    <dl class="grid" id="spec"></dl>
+    <ul class="notes" id="notes"></ul>
+  </section>
+</div></main>
+
+<section class="band ref"><div class="wrap cols">
+  <div>
+    <h2>Настрой камеру один раз</h2>
+    <ol>
+      <li>Режим <b>M</b> на диске. Верхний диск у спуска — выдержка, задний диск — диафрагма.</li>
+      <li>Кольцо управления объектива (переключатель на RF 50 в положение CONTROL) — назначь на <b>ISO</b>: три параметра под тремя пальцами.</li>
+      <li>Качество — <b>RAW</b> (или RAW+JPEG): баланс белого и ±1 ступень экспозиции исправишь потом.</li>
+      <li>Автофокус: <b>Лицо+трекинг</b>, <b>Автофокус по глазам — вкл</b>.</li>
+      <li>Включи <b>гистограмму</b>, сетку и электронный уровень в видоискателе.</li>
+      <li>Шумоподавление при высоких ISO — стандартное; при длительной выдержке — авто.</li>
+      <li>Для вспышки: меню «Управление вспышкой» → E-TTL II, оценочный замер вспышки.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Три правила</h2>
+    <ul>
+      <li><b>Выдержка с рук</b> на 50 мм — не длиннее <b>1/100</b> (26 Мп показывают дрожание раньше, чем пленочное правило 1/50). Стабилизатора нет ни в камере, ни в объективе.</li>
+      <li><b>Диафрагма</b> решает, что резко: f/1.8–2.8 — один человек и размытый фон, f/5.6 — группа и улица, f/8 — пейзаж.</li>
+      <li><b>ISO</b> — последнее, что трогаешь. На RP до 3200 чисто, 6400 — приемлемо, 12800 — только если иначе никак.</li>
+      <li>Шкала экспозиции в видоискателе на <b>0</b> — норма. Пересвеченное небо не вернуть, тени из RAW вытягиваются — при сомнении снимай на 1/3 темнее.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>EL-100 за минуту</h2>
+    <ul>
+      <li>Режим <b>E-TTL</b>: вспышка сама меряет мощность. Ярче/темнее — кнопкой поправки (FEC), а не диафрагмой.</li>
+      <li>Ведущее число 26: при ISO 100 и f/2.8 прямой свет достаёт ≈9 м. Каждое удвоение ISO даёт ×1,4 к дальности.</li>
+      <li>Синхронизация RP — <b>1/180</b>. Короче (на солнце, на открытой диафрагме) — только в <b>HSS</b>, и мощность падает в разы.</li>
+      <li>Дома всегда отражай: голову вверх-назад в белый потолок или стену. Прямо в лицо — плоско и с красными глазами.</li>
+      <li>В M-режиме ставь ISO вручную: авто-ISO со вспышкой непредсказуемо.</li>
+      <li>Видоискатель со вспышкой может показывать темнее, чем будет: смотри на готовый кадр.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band ref"><div class="wrap">
+  <h2>Глубина резкости 50 мм</h2>
+  <p class="sm" style="margin-top:-6px">Что будет резким при фокусе на расстоянии слева (полный кадр). Выделена текущая диафрагма.</p>
+  <div class="scroll"><table id="dof"></table></div>
+</div></section>
+
+<section class="band ref"><div class="wrap cols">
+  <div>
+    <h2>Если кадр…</h2>
+    <ul>
+      <li><b>Смазан целиком</b> — дрожь рук: выдержку короче (1/125+), ISO выше.</li>
+      <li><b>Смазан только человек</b> — движение: 1/500 и Servo-фокус.</li>
+      <li><b>Резкое не там</b> — на f/1.8 ГРИП мала: прикрой до f/2.8 или проверь точку фокуса.</li>
+      <li><b>Шумный</b> — недоэкспонирован и вытянут: лучше сразу правильный ISO, чем «поднять в редакторе».</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Цвет «не тот»</h2>
+    <ul>
+      <li><b>Синие лица</b> в тени и в пасмурный день — баланс «Тень» или «Облачно».</li>
+      <li><b>Оранжевая квартира</b> — «Лампа накаливания» или AWB «приоритет белого»; хочешь уют — оставь AWB «приоритет атмосферы».</li>
+      <li><b>Закат вышел блёклым</b> — AWB съел цвет, ставь «Дневной свет».</li>
+    </ul>
+  </div>
+</div></section>
+<p class="band sm" style="padding-top:0;margin:0"><span class="wrap" style="display:block">Значения — расчёт по типичной освещённости (EV) и всегда стартовая точка. Объектив подразумевается RF 50mm f/1.8 STM; с EF 50mm f/1.8 через адаптер всё то же.</span></p>
+
+<script src="engine.js"></script>
+<script>
+{
+const E = window.PhotoEngine;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+let st = { light: 'golden', sit: 'portrait', flash: false, tripod: false };
+try { st = Object.assign(st, JSON.parse(localStorage.getItem('photo-m') || '{}')); } catch (e) {}
+
+const SKY = {
+  sun: ['#2f7fe0', '#9fd0ff', '#fff6c8', 82, 18, 26, '#6b8f4e'],
+  cloudy: ['#7d8794', '#c9ced4', '#e9ebee', 50, 30, 0, '#5d7050'],
+  shade: ['#3f86d8', '#a8d1fb', '#fff6c8', 78, 14, 22, '#3e5a38'],
+  golden: ['#4d6fb4', '#f5a35a', '#ffd88a', 72, 38, 34, '#5a3c2a'],
+  blue: ['#0f1f55', '#3a5aa8', '#9db3e6', 0, 0, 0, '#141a33'],
+  window: ['#3c3a37', '#5a554e', '#e9f1f7', 0, 0, 0, '#2a2724'],
+  lamps: ['#1e1713', '#3a2a1e', '#ffc06a', 0, 0, 0, '#1a1410'],
+  night: ['#05070f', '#141b33', '#ffd07a', 0, 0, 0, '#080a12'],
+  dark: ['#010208', '#0a1024', '#e8eeff', 0, 0, 0, '#03040a'],
+};
+
+function sky(id) {
+  const [a, b, sun, sx, sy, sr, ground] = SKY[id];
+  let s = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="${sun}" stop-opacity=".9"/><stop offset="1" stop-color="${sun}" stop-opacity="0"/></radialGradient></defs>
+    <rect width="800" height="440" fill="url(#g)"/>`;
+  if (id === 'window' || id === 'lamps') {
+    s += id === 'window'
+      ? `<rect x="470" y="40" width="250" height="300" fill="#e9f1f7"/><rect x="470" y="40" width="250" height="300" fill="#bcd3e6" opacity=".35"/><path d="M595 40v300M470 190h250" stroke="#3c3a37" stroke-width="12"/><path d="M470 340 160 440h700z" fill="#fff" opacity=".12"/>`
+      : `<circle cx="600" cy="150" r="170" fill="url(#glow)" opacity=".55"/><path d="M560 92h80l22 70H538z" fill="#e9c08a"/><path d="M560 92h80l22 70H538z" fill="#fff" opacity=".15"/><rect x="596" y="162" width="8" height="200" fill="#2b211a"/><path d="M560 362h80l10 14h-100z" fill="#2b211a"/>`;
+    s += `<rect y="372" width="800" height="68" fill="${ground}"/>`;
+    return s;
+  }
+  if (sr) s += `<circle cx="${sx * 8}" cy="${sy * 4.4}" r="${sr * 3}" fill="url(#glow)"/><circle cx="${sx * 8}" cy="${sy * 4.4}" r="${sr}" fill="${sun}"/>`;
+  if (id === 'cloudy') for (let i = 0; i < 5; i++) s += `<ellipse cx="${80 + i * 170}" cy="${70 + (i % 2) * 40}" rx="140" ry="34" fill="#f2f4f6" opacity=".55"/>`;
+  if (id === 'blue' || id === 'dark' || id === 'night') {
+    let r = 7; for (let i = 0; i < (id === 'dark' ? 120 : 30); i++) { r = r * 16807 % 2147483647; const x = r % 800; r = r * 16807 % 2147483647; const y = r % 260; s += `<circle cx="${x}" cy="${y}" r="${id === 'dark' ? (r % 3) * .5 + .4 : .8}" fill="#fff" opacity="${id === 'blue' ? .35 : .8}"/>`; }
+  }
+  if (id === 'dark') s += `<circle cx="620" cy="90" r="22" fill="#e8eeff"/><circle cx="610" cy="84" r="20" fill="#0a1024"/>`;
+  if (id === 'night' || id === 'blue') {
+    let x = 0, r = 3; while (x < 800) { r = r * 16807 % 2147483647; const w = 40 + r % 60, h = 120 + r % 170; s += `<rect x="${x}" y="${440 - h}" width="${w - 4}" height="${h}" fill="${ground}"/>`;
+      for (let wy = 440 - h + 14; wy < 420; wy += 22) for (let wx = x + 8; wx < x + w - 12; wx += 14) { r = r * 16807 % 2147483647; if (r % 3 === 0) s += `<rect x="${wx}" y="${wy}" width="6" height="9" fill="${sun}" opacity="${id === 'blue' ? .5 : .9}"/>`; }
+      x += w; }
+    return s;
+  }
+  s += `<path d="M0 330 C140 290 260 300 380 320 S620 280 800 300 V440 H0z" fill="${ground}" opacity=".7"/><path d="M0 370 C180 340 330 360 470 372 S700 350 800 362 V440 H0z" fill="${ground}"/>`;
+  return s;
+}
+
+function ticks() {
+  let h = '';
+  for (let i = -9; i <= 9; i++) { const p = (i + 9) / 18 * 100; h += `<i class="${i % 3 ? '' : 'm'}" style="left:${p}%"></i>`; if (!(i % 3)) h += `<em style="left:${p}%">${i ? Math.abs(i / 3) : 0}</em>`; }
+  return h + '<b id="mark"></b>';
+}
+
+function render() {
+  try { localStorage.setItem('photo-m', JSON.stringify(st)); } catch (e) {}
+  const r = E.compute(st.light, st.sit, { flash: st.flash, tripod: st.tripod });
+  $('lights').innerHTML = E.LIGHTS.map((l) => `<button type="button" data-l="${l.id}" aria-pressed="${l.id === st.light}">${esc(l.name)}<small>${esc(l.sub)}</small></button>`).join('');
+  $('sits').innerHTML = E.SITS.map((s) => `<button type="button" data-s="${s.id}" aria-pressed="${s.id === st.sit}">${esc(s.name)}<small>${esc(s.sub)}</small></button>`).join('');
+  $('rN').innerHTML = `${esc(r.text.N)}<small>диафрагма</small>`;
+  $('rT').innerHTML = `${esc(r.text.t)}<small>выдержка</small>`;
+  $('rI').innerHTML = `${esc(r.text.iso)}<small>чувствительность</small>`;
+  $('sky').innerHTML = sky(st.light);
+  const fl = r.flash && !r.flash.off ? r.flash : null;
+  const bias = fl ? 0 : r.bias;
+  $('mark').style.left = (Math.max(-3, Math.min(3, bias)) + 3) / 6 * 100 + '%';
+  $('bias').textContent = E.fmtStops(bias);
+  const flags = [];
+  if (fl) flags.push(['r', 'Вспышка E-TTL']);
+  if (fl && fl.hss) flags.push(['r', 'HSS']);
+  if (r.tripod) flags.push(['', 'Штатив · таймер 2 с']);
+  flags.push(['', r.wb.split(' (')[0].split(' —')[0]]);
+  $('flags').innerHTML = flags.map(([c, t]) => `<span class="${c}">${esc(t)}</span>`).join('');
+  const spec = [
+    ['Баланс белого', r.wb], ['Автофокус', r.af], ['Режим съёмки', r.drive],
+    ['Замер и шкала', `${r.meter}; стрелка на ${E.fmtStops(bias)}`],
+  ];
+  if (fl) spec.push(['Вспышка', `E-TTL, поправка ${fl.fec}`], ['Голова вспышки', fl.head], ['Дальность', fl.reach]);
+  $('spec').innerHTML = spec.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const items = [
+    ...r.warns.map((t) => ['w', t]),
+    ...(r.flash && r.flash.off ? [['f', r.flash.off]] : []),
+    ...r.notes.map((t) => ['', t]), ...r.tips.map((t) => ['', t]),
+  ];
+  $('notes').innerHTML = items.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('');
+  dof(r.N);
+}
+
+function dof(cur) {
+  const f = 50, c = 0.03, Ns = [1.8, 2.8, 4, 5.6, 8, 11], D = [0.5, 1, 2, 3, 5, 10];
+  const m = (x) => (x === Infinity ? '∞' : x < 1 ? Math.round(x * 100) + ' см' : (Math.round(x * 10) / 10).toString().replace('.', ',') + ' м');
+  const rng = (N, s) => { const H = f * f / (N * c) + f, S = s * 1000; const n = S * (H - f) / (H + S - 2 * f); const fa = S < H ? S * (H - f) / (H - S) : Infinity; return m(n / 1000) + '–' + m(fa / 1000); };
+  const near = Ns.reduce((b, x) => Math.abs(Math.log2(x / cur)) < Math.abs(Math.log2(b / cur)) ? x : b);
+  $('dof').innerHTML = `<thead><tr><th>Фокус</th>${Ns.map((n) => `<th>${E.fmtN(n)}</th>`).join('')}</tr></thead><tbody>` +
+    D.map((s) => `<tr><td>${m(s)}</td>${Ns.map((n) => `<td class="${n === near ? 'on' : ''}">${rng(n, s)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+}
+
+$('ticks').innerHTML = ticks();
+$('flash').checked = st.flash; $('tripod').checked = st.tripod;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-l],button[data-s]'); if (!b) return;
+  if (b.dataset.l) st.light = b.dataset.l; else st.sit = b.dataset.s;
+  render(); document.querySelector(`[data-${b.dataset.l ? 'l' : 's'}="${b.dataset.l || b.dataset.s}"]`).focus();
+});
+$('flash').addEventListener('change', (e) => { st.flash = e.target.checked; render(); });
+$('tripod').addEventListener('change', (e) => { st.tripod = e.target.checked; render(); });
+render();
+}
+</script>
+</body>
+</html>
