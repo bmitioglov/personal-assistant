@@ -245,11 +245,11 @@ function render() {
   $('mark').style.left = (Math.max(-3, Math.min(3, bias)) + 3) / 6 * 100 + '%';
   $('bias').textContent = E.fmtStops(bias);
   const flags = [];
-  if (fl) flags.push(['r', 'Вспышка E-TTL']);
+  if (fl) flags.push(r.advice.lvl === 'no' ? ['', 'Посчитано со вспышкой (она тут не нужна)'] : ['r', 'Посчитано со вспышкой · E-TTL']);
   else if (r.advice.lvl === 'need') flags.push(['r', 'Надень вспышку']);
   const adv = $('adv'), A = r.advice, tag = { need: 'Нужна', helps: 'По желанию', no: 'Не нужна' }[A.lvl];
   adv.className = 'adv ' + A.lvl;
-  adv.innerHTML = `<b>${tag}</b><span>${esc(A.text)}${A.lvl === 'need' && !st.flash ? ' Поставь галочку ниже — пересчитаю под вспышку.' : ''}${A.lvl === 'no' && st.flash ? ' Можно снять галочку.' : ''}</span>`;
+  adv.innerHTML = `<b>${tag}</b><span>${esc(A.text)}${A.lvl === 'need' && !st.flash ? ' Поставь галочку ниже — пересчитаю под вспышку.' : ''}${A.lvl === 'no' && st.flash && fl ? ' Галочка «Вспышка» сейчас стоит, поэтому цифры вверху посчитаны со вспышкой. Сними галочку — получишь настройки без неё.' : ''}${A.lvl !== 'no' && st.flash ? ' Галочка стоит — цифры вверху уже посчитаны со вспышкой.' : ''}</span>`;
   if (fl && fl.hss) flags.push(['r', 'HSS']);
   if (r.tripod) flags.push(['', 'Штатив · таймер 2 с']);
   flags.push(['', r.wb.split(' (')[0].split(' —')[0]]);
