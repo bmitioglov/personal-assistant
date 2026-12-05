@@ -19,6 +19,12 @@ const tripodRows = E.LIGHTS.map((L) => {
   const r = E.compute(L.id, 'landscape', { tripod: true });
   return `| ${L.name} | ${cell(r)} |`;
 }).join('\n');
+const advMark = { need: '**нужна**', helps: 'по желанию', no: '—' };
+const adviceTable = [
+  `| Свет \\ Сюжет | ${E.SITS.map((s) => s.name).join(' | ')} |`,
+  `|---|${E.SITS.map(() => '---').join('|')}|`,
+  ...E.LIGHTS.map((L) => `| **${L.name}** | ${E.SITS.map((S) => advMark[E.compute(L.id, S.id, {}).advice.lvl]).join(' | ')} |`),
+].join('\n');
 const lightRows = E.LIGHTS.map((L) => `| ${L.name} | ${L.sub} | ${L.wb} | ${L.tip} |`).join('\n');
 const sitRows = E.SITS.map((S) => `| ${S.name} | ${S.af} | ${S.drive} | ${S.tip} |`).join('\n');
 
@@ -28,6 +34,10 @@ const md = `# Шпаргалка M-режима — Canon EOS RP + RF 50mm f/1.8
 >
 > Формат ячейки: **диафрагма · выдержка · ISO**. Это стартовые значения: сделай пробный кадр,
 > посмотри на гистограмму и подкрути **ISO** (диафрагма и выдержка выбраны под сюжет).
+
+## Когда надевать вспышку
+
+${adviceTable}
 
 ## С рук, без вспышки
 

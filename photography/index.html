@@ -71,6 +71,11 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
 td.on{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:600}
 .sm{font-size:14px;color:var(--mute);margin-top:8px}
 kbd{font:600 13px Barlow;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px}
+.adv{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);font-weight:500}
+.adv b{flex:none;font:600 13px/1 Barlow,system-ui,sans-serif;padding:6px 9px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+.adv.need{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--bg))}
+.adv.need b{background:var(--red);color:#fff}
+.adv.helps b{background:var(--ink);color:var(--bg)}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "c" "d"}.scene{min-height:300px;margin-bottom:20px}}
 @media(max-width:600px){.lcd{margin:10px;padding:12px}.read{font-size:clamp(34px,11vw,48px)}.grid{grid-template-columns:minmax(0,1fr)}.scene{position:sticky;top:0;z-index:2;min-height:0;padding-top:36px;border-radius:0 0 14px 14px;margin:0 calc(-1 * max(4vw,16px))}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.ticks b{transition:none}}
@@ -96,6 +101,8 @@ kbd{font:600 13px Barlow;border:1px solid var(--line);border-bottom-width:2px;bo
     <div class="chips" id="lights"></div>
     <p class="lbl">Что снимаешь</p>
     <div class="chips" id="sits"></div>
+    <p class="lbl">Надевать вспышку?</p>
+    <div class="adv" id="adv"></div>
     <div class="tog">
       <label><input type="checkbox" id="flash"> Вспышка EL-100</label>
       <label><input type="checkbox" id="tripod"> Штатив</label>
@@ -239,6 +246,10 @@ function render() {
   $('bias').textContent = E.fmtStops(bias);
   const flags = [];
   if (fl) flags.push(['r', 'Вспышка E-TTL']);
+  else if (r.advice.lvl === 'need') flags.push(['r', 'Надень вспышку']);
+  const adv = $('adv'), A = r.advice, tag = { need: 'Нужна', helps: 'По желанию', no: 'Не нужна' }[A.lvl];
+  adv.className = 'adv ' + A.lvl;
+  adv.innerHTML = `<b>${tag}</b><span>${esc(A.text)}${A.lvl === 'need' && !st.flash ? ' Поставь галочку ниже — пересчитаю под вспышку.' : ''}${A.lvl === 'no' && st.flash ? ' Можно снять галочку.' : ''}</span>`;
   if (fl && fl.hss) flags.push(['r', 'HSS']);
   if (r.tripod) flags.push(['', 'Штатив · таймер 2 с']);
   flags.push(['', r.wb.split(' (')[0].split(' —')[0]]);

@@ -165,6 +165,27 @@
       reach: hss ? 'в HSS мощность падает в разы: держись ближе 2–3 м' : `прямо ≈ ${Math.round(reach)} м, отражённой ≈ ${Math.max(1, Math.round(reach / 2.5))} м` };
   }
 
+  // Надевать ли вспышку: need — обязательно, helps — по желанию, станет лучше, no — не нужна.
+  function flashAdvice(L, S, dimWarn) {
+    if (!S.flashOk) return { lvl: 'no', text: 'Вспышка не нужна: для пейзажа и улицы она не достаёт дальше 10–20 м.' };
+    const people = S.id === 'portrait' || S.id === 'group';
+    if (dimWarn || ['lamps', 'night', 'dark'].includes(L.id))
+      return { lvl: 'need', text: S.id === 'action'
+        ? 'Надень вспышку: без неё при таком свете движение смажется или кадр будет шумным.'
+        : 'Надень вспышку: света мало — без неё будет высокий ISO, шум и риск смаза.' };
+    if (L.id === 'blue')
+      return { lvl: 'need', text: 'Надень вспышку: лицо или предмет выйдет тёмным на фоне вечернего неба. Вспышка осветит его, а длинная выдержка сохранит небо.' };
+    if (L.id === 'window')
+      return S.id === 'action'
+        ? { lvl: 'helps', text: 'Вспышка поможет: дети и животные дома двигаются быстро, вспышка заморозит движение и снизит ISO.' }
+        : { lvl: 'no', text: 'Вспышка не нужна: свет от окна мягкий и красивый, лучше подставь белый лист с теневой стороны.' };
+    if (L.id === 'golden' && people)
+      return { lvl: 'helps', text: 'Вспышка поможет, если солнце за спиной человека: подсветит лицо, и оно не уйдёт в тень.' };
+    if (L.id === 'sun' && (people || S.id === 'action'))
+      return { lvl: 'helps', text: 'Вспышка поможет, если тени под глазами и носом слишком жёсткие: она их смягчит. Можно и без неё — просто уведи человека в тень.' };
+    return { lvl: 'no', text: 'Вспышка не нужна: света достаточно и он мягкий.' };
+  }
+
   function compute(lightId, sitId, opts = {}) {
     const L = LIGHTS.find((x) => x.id === lightId) || LIGHTS[0];
     const S = SITS.find((x) => x.id === sitId) || SITS[0];
@@ -178,6 +199,7 @@
       if (L.id === 'dark' && !opts.tripod) warns.push('В такой темноте с рук не снять — расчёт сразу для штатива.');
       base = tripod(L, S, notes, warns);
     } else base = handheld(L, S, notes, warns);
+    const advice = flashAdvice(L, S, warns.length > 0 && !useTripod);
     let flash = null, shot = base;
     if (opts.flash) {
       flash = withFlash(L, S, base, notes);
@@ -187,7 +209,7 @@
       if (!useTripod && shot.t > 1 / 50 && !warns.length) warns.push(`${fmtT(shot.t)} с рук — на грани. Упрись локтями, делай серию из 3 кадров.`);
     }
     return {
-      light: L, sit: S, N: shot.N, t: shot.t, iso: shot.iso, flash, tripod: useTripod,
+      light: L, sit: S, advice, N: shot.N, t: shot.t, iso: shot.iso, flash, tripod: useTripod,
       bias: L.bias > 0 ? (S.id === 'portrait' || S.id === 'group' ? L.bias : 0) : (L.bias || 0),
       wb: L.wb, af: useTripod && !S.moving ? 'Ручной фокус по увеличению ×10 (или One Shot, затем MF)' : S.af,
       drive: S.drive, meter: S.meter, notes, warns,
