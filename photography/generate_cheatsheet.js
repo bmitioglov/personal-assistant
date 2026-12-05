@@ -28,6 +28,7 @@ const adviceTable = [
 const lightRows = E.LIGHTS.map((L) => `| ${L.name} | ${L.sub} | ${L.wb} | ${L.tip} |`).join('\n');
 const sitRows = E.SITS.map((S) => `| ${S.name} | ${S.af} | ${S.drive} | ${S.tip} |`).join('\n');
 
+const glossary = E.GLOSSARY.map((g) => `### ${g.term}\n\n${g.what}\n\n${g.how.map((h, i) => `${i + 1}. ${h}`).join('\n')}\n`).join('\n');
 const md = `# Шпаргалка M-режима — Canon EOS RP + RF 50mm f/1.8 + Speedlite EL-100
 
 > Сгенерировано из \`engine.js\` командой \`node photography/generate_cheatsheet.js\`. Не правь руками — правь движок.
@@ -69,6 +70,11 @@ ${tripodRows}
 |---|---|---|---|
 ${lightRows}
 
+## Что это и где включить на EOS RP
+
+Названия пунктов — как в русском меню камеры; в разных прошивках могут чуть отличаться.
+
+${glossary}
 ## Сюжеты: автофокус и серия
 
 | Сюжет | Автофокус | Режим съёмки | Совет |

@@ -76,6 +76,11 @@ kbd{font:600 13px Barlow;border:1px solid var(--line);border-bottom-width:2px;bo
 .adv.need{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--bg))}
 .adv.need b{background:var(--red);color:#fff}
 .adv.helps b{background:var(--ink);color:var(--bg)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.gl article{border:1px solid var(--line);border-radius:14px;padding:16px 18px;scroll-margin-top:220px}
+.gl article:target{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.gl p{margin:0 0 8px}.gl ol{margin:0;padding-left:20px}.gl li{margin-bottom:4px}
+a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "c" "d"}.scene{min-height:300px;margin-bottom:20px}}
 @media(max-width:600px){.lcd{margin:10px;padding:12px}.read{font-size:clamp(34px,11vw,48px)}.grid{grid-template-columns:minmax(0,1fr)}.scene{position:sticky;top:0;z-index:2;min-height:0;padding-top:36px;border-radius:0 0 14px 14px;margin:0 calc(-1 * max(4vw,16px))}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.ticks b{transition:none}}
@@ -119,10 +124,10 @@ kbd{font:600 13px Barlow;border:1px solid var(--line);border-bottom-width:2px;bo
     <h2>Настрой камеру один раз</h2>
     <ol>
       <li>Режим <b>M</b> на диске. Верхний диск у спуска — выдержка, задний диск — диафрагма.</li>
-      <li>Кольцо управления объектива (переключатель на RF 50 в положение CONTROL) — назначь на <b>ISO</b>: три параметра под тремя пальцами.</li>
+      <li>Кольцо на объективе — переключи в CONTROL и назначь на <b>ISO</b>: тогда выдержка, диафрагма и ISO под тремя пальцами (<a href="#g-ring">как</a>).</li>
       <li>Качество — <b>RAW</b> (или RAW+JPEG): баланс белого и ±1 ступень экспозиции исправишь потом.</li>
       <li>Автофокус: <b>Лицо+трекинг</b>, <b>Автофокус по глазам — вкл</b>.</li>
-      <li>Включи <b>гистограмму</b>, сетку и электронный уровень в видоискателе.</li>
+      <li>Выведи <b>гистограмму</b> кнопкой INFO (<a href="#g-hist">что это</a>) и включи предупреждение о пересвете.</li>
       <li>Шумоподавление при высоких ISO — стандартное; при длительной выдержке — авто.</li>
       <li>Для вспышки: меню «Управление вспышкой» → E-TTL II, оценочный замер вспышки.</li>
     </ol>
@@ -147,6 +152,12 @@ kbd{font:600 13px Barlow;border:1px solid var(--line);border-bottom-width:2px;bo
       <li>Видоискатель со вспышкой может показывать темнее, чем будет: смотри на готовый кадр.</li>
     </ul>
   </div>
+</div></section>
+
+<section class="band ref" id="glossary"><div class="wrap">
+  <h2>Что это и где включить на RP</h2>
+  <p class="sm" style="margin-top:-6px">Названия пунктов — как в русском меню камеры; в разных прошивках могут чуть отличаться.</p>
+  <div class="gl" id="gl"></div>
 </div></section>
 
 <section class="band ref"><div class="wrap">
@@ -255,11 +266,11 @@ function render() {
   flags.push(['', r.wb.split(' (')[0].split(' —')[0]]);
   $('flags').innerHTML = flags.map(([c, t]) => `<span class="${c}">${esc(t)}</span>`).join('');
   const spec = [
-    ['Баланс белого', r.wb], ['Автофокус', r.af], ['Режим съёмки', r.drive],
-    ['Замер и шкала', `${r.meter}; стрелка на ${E.fmtStops(bias)}`],
+    ['Баланс белого', r.wb, 'wb'], ['Автофокус', r.af, 'af'], ['Режим съёмки', r.drive, 'drive'],
+    ['Замер', r.meter, 'meter'], ['Шкала экспозиции', `метку на ${E.fmtStops(bias)} — подгоняй ISO`, 'scale'],
   ];
-  if (fl) spec.push(['Вспышка', `E-TTL, поправка ${fl.fec}`], ['Голова вспышки', fl.head], ['Дальность', fl.reach]);
-  $('spec').innerHTML = spec.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  if (fl) spec.push(['Вспышка', `E-TTL, поправка ${fl.fec}`, 'flash'], ['Голова вспышки', fl.head], ['Дальность', fl.reach]);
+  $('spec').innerHTML = spec.map(([k, v, g]) => `<div><dt>${g ? `<a href="#g-${g}">${esc(k)} — что это?</a>` : esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   const items = [
     ...r.warns.map((t) => ['w', t]),
     ...(r.flash && r.flash.off ? [['f', r.flash.off]] : []),
@@ -279,6 +290,7 @@ function dof(cur) {
 }
 
 $('ticks').innerHTML = ticks();
+$('gl').innerHTML = E.GLOSSARY.map((g) => `<article id="g-${g.id}"><h3>${esc(g.term)}</h3><p>${esc(g.what)}</p><ol>${g.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol></article>`).join('');
 $('flash').checked = st.flash; $('tripod').checked = st.tripod;
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-l],button[data-s]'); if (!b) return;
