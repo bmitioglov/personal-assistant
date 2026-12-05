@@ -130,11 +130,11 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
     <ol>
       <li>Режим <b>M</b> на диске. Верхний диск у спуска — shutter speed, задний диск — aperture.</li>
       <li>Кольцо на объективе — переключи в CONTROL и назначь на <b>ISO</b>: тогда shutter speed, aperture и ISO под тремя пальцами (<a href="#g-ring">как</a>).</li>
-      <li>Качество — <b>RAW</b> (или RAW+JPEG): white balance и ±1 ступень экспозиции исправишь потом.</li>
-      <li>Автофокус: <b>Лицо+трекинг</b>, <b>Автофокус по глазам — вкл</b>.</li>
+      <li>«Image quality» — <b>RAW</b> (или RAW+JPEG): white balance и ±1 ступень экспозиции исправишь потом.</li>
+      <li>«AF method» — <b>Face+Tracking</b>, «Eye Detection AF» — <b>Enable</b>.</li>
       <li>Выведи <b>histogram</b> кнопкой INFO (<a href="#g-hist">что это</a>) и включи предупреждение о пересвете.</li>
-      <li>Шумоподавление при высоких ISO — стандартное; для long exposure — авто.</li>
-      <li>Для вспышки: меню «Управление вспышкой» → E-TTL II, flash metering — оценочный.</li>
+      <li>«High ISO speed NR» — Standard; «Long exp. noise reduction» — Auto.</li>
+      <li>Для вспышки: «Flash control» → «E-TTL II meas.» — Evaluative.</li>
     </ol>
   </div>
   <div>
@@ -161,7 +161,7 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
 
 <section class="band ref" id="glossary"><div class="wrap">
   <h2>Что это и где включить на RP</h2>
-  <p class="sm" style="margin-top:-6px">Названия пунктов — как в русском меню камеры; в разных прошивках могут чуть отличаться.</p>
+  <p class="sm" style="margin-top:-6px">Пункты меню — как в английском меню камеры; в разных прошивках могут чуть отличаться.</p>
   <div class="gl" id="gl"></div>
 </div></section>
 
@@ -184,9 +184,9 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
   <div>
     <h2>Цвет «не тот»</h2>
     <ul>
-      <li><b>Синие лица</b> в тени и в пасмурный день — баланс «Тень» или «Облачно».</li>
-      <li><b>Оранжевая квартира</b> — «Лампа накаливания» или AWB «приоритет белого»; хочешь уют — оставь AWB «приоритет атмосферы».</li>
-      <li><b>Закат вышел блёклым</b> — AWB съел цвет, ставь «Дневной свет».</li>
+      <li><b>Синие лица</b> в тени и в пасмурный день — white balance «Shade» или «Cloudy».</li>
+      <li><b>Оранжевая квартира</b> — «Tungsten light» или AWB «White priority»; хочешь уют — оставь AWB «Ambience priority».</li>
+      <li><b>Закат вышел блёклым</b> — AWB съел цвет, ставь «Daylight».</li>
     </ul>
   </div>
 </div></section>
@@ -267,7 +267,7 @@ function render() {
   adv.className = 'adv ' + A.lvl;
   adv.innerHTML = `<b>${tag}</b><span>${esc(A.text)}${A.lvl === 'need' && !st.flash ? ' Поставь галочку ниже — пересчитаю под вспышку.' : ''}${A.lvl === 'no' && st.flash && fl ? ' Галочка «Вспышка» сейчас стоит, поэтому цифры вверху посчитаны со вспышкой. Сними галочку — получишь настройки без неё.' : ''}${A.lvl !== 'no' && st.flash ? ' Галочка стоит — цифры вверху уже посчитаны со вспышкой.' : ''}</span>`;
   if (fl && fl.hss) flags.push(['r', 'HSS']);
-  if (r.tripod) flags.push(['', 'Штатив · таймер 2 с']);
+  if (r.tripod) flags.push(['', 'Штатив · Self-timer 2 sec']);
   flags.push(['', r.wb.split(' (')[0].split(' —')[0]]);
   $('flags').innerHTML = flags.map(([c, t]) => `<span class="${c}">${esc(t)}</span>`).join('');
   const spec = [
