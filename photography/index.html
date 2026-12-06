@@ -274,7 +274,7 @@ function render() {
     ['White balance', r.wb, 'wb'], ['AF', r.af, 'af'], ['Drive mode', r.drive, 'drive'],
     ['Metering', r.meter, 'meter'], ['Exposure scale', `метку на ${E.fmtStops(bias)} — подгоняй ISO`, 'scale'],
   ];
-  if (fl) spec.push(['Вспышка', `E-TTL, поправка ${fl.fec}`, 'flash'], ['Голова вспышки', fl.head], ['Дальность', fl.reach]);
+  if (fl) spec.push(['Вспышка', `E-TTL, поправка ${fl.fec}`, 'flash'], ['Голова вспышки', fl.head, 'bounce'], ['Дальность', fl.reach]);
   $('spec').innerHTML = spec.map(([k, v, g]) => `<div><dt>${g ? `<a href="#g-${g}">${esc(k)} — что это?</a>` : esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   const items = [
     ...r.warns.map((t) => ['w', t]),
