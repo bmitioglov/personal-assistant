@@ -120,8 +120,8 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
     <p class="lbl">Надевать вспышку?</p>
     <div class="adv" id="adv"></div>
     <div class="tog">
-      <label><input type="checkbox" id="flash"> Вспышка EL-100</label>
-      <label><input type="checkbox" id="tripod"> Штатив</label>
+      <label><input type="checkbox" id="flash"> Надел вспышку</label>
+      <label><input type="checkbox" id="tripod"> Использую штатив</label>
     </div>
   </section>
   <section class="det">
@@ -295,7 +295,7 @@ function render() {
   else if (r.advice.lvl === 'need') flags.push(['r', 'Надень вспышку']);
   const adv = $('adv'), A = r.advice, tag = { need: 'Нужна', helps: 'По желанию', no: 'Не нужна' }[A.lvl];
   adv.className = 'adv ' + A.lvl;
-  adv.innerHTML = `<b>${tag}</b><span>${esc(A.text)}${A.lvl === 'need' && !st.flash ? ' Поставь галочку ниже — пересчитаю под вспышку.' : ''}${A.lvl === 'no' && st.flash && fl ? ' Галочка «Вспышка» сейчас стоит, поэтому цифры вверху посчитаны со вспышкой. Сними галочку — получишь настройки без неё.' : ''}${A.lvl !== 'no' && st.flash ? ' Галочка стоит — цифры вверху уже посчитаны со вспышкой.' : ''}</span>`;
+  adv.innerHTML = `<b>${tag}</b><span>${esc(A.text)}${A.lvl === 'need' && !st.flash ? ' Надел — поставь галочку «Надел вспышку» ниже, цифры пересчитаются.' : ''}${A.lvl === 'no' && st.flash && fl ? ' Галочка «Надел вспышку» сейчас стоит, поэтому цифры вверху посчитаны со вспышкой. Сними галочку — получишь настройки без неё.' : ''}${A.lvl !== 'no' && st.flash ? ' Галочка стоит — цифры вверху уже посчитаны со вспышкой.' : ''}</span>`;
   if (fl && fl.hss) flags.push(['r', 'HSS']);
   if (r.tripod) flags.push(['', 'Штатив · Self-timer 2 sec']);
   flags.push(['', r.wb.split(' (')[0].split(' —')[0]]);
