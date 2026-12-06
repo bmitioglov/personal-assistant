@@ -61,6 +61,10 @@
       af: 'ONE SHOT · Face+Tracking · Eye Detection AF: Enable', drive: 'Single shooting', meter: 'Evaluative; при контровом — Spot по лицу',
       fN: 2.8, flashOk: true, moving: true,
       tip: 'Фокус в ближний глаз. Дистанция 1,5–3 м: по пояс — ≈2 м. На f/1.8 в упор DOF всего пара сантиметров — f/2–2.8 надёжнее.' },
+    { id: 'family', name: 'Семья дома', sub: 'жизнь как есть: сидят, играют, бегают', N: 2.8, Nmin: 2, t: 1 / 250, tMin: 1 / 160,
+      af: 'SERVO · Face+Tracking · Eye Detection AF: Enable', drive: 'Low-speed continuous — по 2–3 кадра', meter: 'Evaluative',
+      fN: 2.8, flashOk: true, moving: true,
+      tip: 'Универсальный режим на весь вечер: f/2.8 держит в резкости всё лицо, 1/250 не даёт смаза, даже когда ребёнок шевелится, SERVO сам ведёт лицо. Меняй только ISO кольцом. Снимай с уровня глаз детей и сериями по 2–3 кадра — один выйдет лучше. Удобно записать в C1.' },
     { id: 'group', name: 'Группа людей', sub: '3+ человека, 1–2 ряда', N: 5.6, Nmin: 4, t: 1 / 250, tMin: 1 / 125,
       af: 'ONE SHOT · Face+Tracking', drive: 'Low-speed continuous — 3–5 кадров, кто-то моргнёт', meter: 'Evaluative',
       fN: 4, flashOk: true, moving: true,
@@ -175,7 +179,7 @@
   // Надевать ли вспышку: need — обязательно, helps — по желанию, станет лучше, no — не нужна.
   function flashAdvice(L, S, dimWarn) {
     if (!S.flashOk) return { lvl: 'no', text: S.flashNo || 'Вспышка не нужна: для пейзажа и улицы она не достаёт дальше 10–20 м.' };
-    const people = S.id === 'portrait' || S.id === 'group';
+    const people = ['portrait', 'group', 'family'].includes(S.id);
     if (dimWarn || ['lamps', 'night', 'dark'].includes(L.id))
       return { lvl: 'need', text: S.id === 'action'
         ? 'Надень вспышку: без неё при таком свете движение смажется или кадр будет шумным.'
@@ -217,7 +221,7 @@
     }
     return {
       light: L, sit: S, advice, N: shot.N, t: shot.t, iso: shot.iso, flash, tripod: useTripod,
-      bias: L.bias > 0 ? (S.id === 'portrait' || S.id === 'group' ? L.bias : 0) : (L.bias || 0),
+      bias: L.bias > 0 ? (['portrait', 'group', 'family'].includes(S.id) ? L.bias : 0) : (L.bias || 0),
       wb: L.wb, af: useTripod && !S.moving ? 'Ручной фокус по увеличению ×10 (или ONE SHOT, затем MF)' : S.af,
       drive: S.drive, meter: S.meter, notes, warns,
       tips: [L.tip, S.tip],
