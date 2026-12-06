@@ -145,6 +145,9 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
     <div>
       <h3>Со вспышкой — два источника света</h3>
       <ul id="th-flash"></ul>
+      <h3 style="margin-top:16px">Хочешь уютнее — больше света ламп</h3>
+      <ul id="th-cozy"></ul>
+      <p id="th-cozyhint" style="margin:6px 0 0;font-weight:600"></p>
     </div>
     <div>
       <h3>Пробный кадр: что не так → что крутить</h3>
@@ -380,6 +383,7 @@ $('noise').innerHTML = E.NOISE_TIPS.map((t) => `<li>${esc(t)}</li>`).join('');
 { const T = E.THINK;
   $('th-roles').innerHTML = T.roles.map((r) => `<tr><td>${esc(r.k)}</td><td>${esc(r.brighter)}</td><td>${esc(r.side)}</td></tr>`).join('');
   $('th-order').textContent = T.order; $('th-rule').textContent = T.rule;
+  $('th-cozy').innerHTML = T.cozy.map((x) => `<li>${esc(x)}</li>`).join(''); $('th-cozyhint').textContent = T.cozyHint;
   $('th-flash').innerHTML = T.flash.map((x) => `<li>${esc(x)}</li>`).join('');
   $('th-fix').innerHTML = T.fix.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
   $('th-drills').innerHTML = T.drills.map((x) => `<li>${esc(x)}</li>`).join(''); }
