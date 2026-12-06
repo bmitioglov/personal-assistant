@@ -85,6 +85,11 @@ kbd{font:600 13px Barlow;border:1px solid var(--line);border-bottom-width:2px;bo
 .gl article:target{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
 .gl p{margin:0 0 8px}.gl ol{margin:0;padding-left:20px}.gl li{margin-bottom:4px}
 a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
+.isot td{white-space:normal;text-align:left;vertical-align:top}.isot th{text-align:left}
+.isot td:first-child{white-space:nowrap;font-weight:600}
+.isot tr.on td{background:color-mix(in srgb,var(--red) 12%,transparent)}
+.lv{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.lv.ok{background:#2f9e5b}.lv.mid{background:#e0a100}.lv.hi{background:#e06a00}.lv.bad{background:var(--red)}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "c" "d"}.scene{min-height:300px;margin-bottom:20px}}
 @media(max-width:600px){.lcd{margin:10px;padding:12px}.read{font-size:clamp(34px,11vw,48px)}.grid{grid-template-columns:minmax(0,1fr)}.scene{position:sticky;top:0;z-index:2;min-height:0;padding-top:36px;border-radius:0 0 14px 14px;margin:0 calc(-1 * max(4vw,16px))}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.ticks b{transition:none}}
@@ -156,6 +161,17 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
       <li>В M-режиме ставь ISO вручную: авто-ISO со вспышкой непредсказуемо.</li>
       <li>Видоискатель со вспышкой может показывать темнее, чем будет: смотри на готовый кадр.</li>
     </ul>
+  </div>
+</div></section>
+
+<section class="band ref" id="iso"><div class="wrap cols">
+  <div>
+    <h2>Какой ISO можно ставить</h2>
+    <div class="scroll"><table class="isot"><thead><tr><th>ISO</th><th>Качество</th><th>Когда ставить</th></tr></thead><tbody id="isot"></tbody></table></div>
+  </div>
+  <div>
+    <h2>Как бороться с шумом</h2>
+    <ul id="noise"></ul>
   </div>
 </div></section>
 
@@ -283,6 +299,7 @@ function render() {
   ];
   $('notes').innerHTML = items.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('');
   how(r, fl, bias);
+  for (const tr of document.querySelectorAll('#isot tr')) tr.classList.toggle('on', +tr.dataset.min <= r.iso && r.iso <= +tr.dataset.max);
   dof(r.N);
 }
 
@@ -315,6 +332,8 @@ function dof(cur) {
 }
 
 $('ticks').innerHTML = ticks();
+$('isot').innerHTML = E.ISO_GUIDE.map((g) => `<tr data-min="${g.min}" data-max="${g.max}"><td><span class="lv ${g.lvl}"></span>${esc(g.range)}</td><td>${esc(g.q)}</td><td>${esc(g.when)}</td></tr>`).join('');
+$('noise').innerHTML = E.NOISE_TIPS.map((t) => `<li>${esc(t)}</li>`).join('');
 $('gl').innerHTML = E.GLOSSARY.map((g) => `<article id="g-${g.id}"><h3>${esc(g.term)}</h3><p>${esc(g.what)}</p><ol>${g.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol></article>`).join('');
 $('flash').checked = st.flash; $('tripod').checked = st.tripod;
 document.addEventListener('click', (e) => {

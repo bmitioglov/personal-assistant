@@ -267,7 +267,24 @@
         'Там: «Flash exp. comp» — FEC; «Shutter sync.» → «High-speed» — HSS.'] },
   ];
 
-  const api = { LIGHTS, SITS, GEAR, GLOSSARY, compute, fmtT, fmtN, fmtStops, ev };
+  // Какой ISO можно ставить на EOS RP.
+  const ISO_GUIDE = [
+    { min: 100, max: 1600, range: '100–1600', q: 'чисто', when: 'смело, в любой ситуации', lvl: 'ok' },
+    { min: 2000, max: 3200, range: '3200', q: 'почти чисто', when: 'дома вечером — нормальная рабочая настройка', lvl: 'ok' },
+    { min: 4000, max: 6400, range: '6400', q: 'зерно видно при увеличении, на телефоне норм', when: 'когда иначе смажется, лучше в RAW', lvl: 'mid' },
+    { min: 8000, max: 12800, range: '12800', q: 'заметный шум, цвета тускнеют', when: 'только если без этого кадра не будет', lvl: 'hi' },
+    { min: 16000, max: 40000, range: '16000–40000', q: 'сильный шум', when: 'лучше не ставить: вспышка или шире aperture', lvl: 'bad' },
+    { min: 51200, max: 102400, range: 'H (51200, 102400)', q: 'очень грязно', when: 'не ставить никогда', lvl: 'bad' },
+    { min: 50, max: 50, range: 'L (50)', q: 'хуже, чем 100: можно потерять детали в светлом', when: 'не ставить, минимум — 100', lvl: 'bad' },
+  ];
+  const NOISE_TIPS = [
+    'Смазанный или тёмный кадр хуже шумного. Шум из ISO 6400 убирается программой, смаз и сильную недодержку не исправишь.',
+    'Шум сильнее всего не от высокого ISO, а от недодержки: тёмный кадр на 1600, осветлённый в редакторе, шумит сильнее, чем правильный на 3200. Держи метку на 0, а то и на +1/3.',
+    'Меньше ISO без потерь: больше ламп в комнате, люди ближе к свету, aperture f/1.8–2, shutter speed 1/125 для спокойных людей, вспышка в потолок.',
+    'Снимай в RAW — Lightroom (Denoise) почти полностью чистит ISO 3200–6400. Для JPEG: вкладка с фотоаппаратом → «High ISO speed NR» → Standard.',
+  ];
+
+  const api = { LIGHTS, SITS, GEAR, GLOSSARY, ISO_GUIDE, NOISE_TIPS, compute, fmtT, fmtN, fmtStops, ev };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PhotoEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);
