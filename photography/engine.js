@@ -63,7 +63,7 @@
       tip: 'Фокус в ближний глаз. Дистанция 1,5–3 м: по пояс — ≈2 м. На f/1.8 в упор DOF всего пара сантиметров — f/2–2.8 надёжнее.' },
     { id: 'group', name: 'Группа людей', sub: '3+ человека, 1–2 ряда', N: 5.6, Nmin: 4, t: 1 / 250, tMin: 1 / 125,
       af: 'ONE SHOT · Face+Tracking', drive: 'Low-speed continuous — 3–5 кадров, кто-то моргнёт', meter: 'Evaluative',
-      fN: 5.6, flashOk: true, moving: true,
+      fN: 4, flashOk: true, moving: true,
       tip: 'Ставь всех в одну плоскость, фокус на лицо в первом ряду. 50 мм для группы из 6–8 человек — отойди на 4–5 м.' },
     { id: 'landscape', name: 'Пейзаж, архитектура', sub: 'всё резкое от края до края', N: 8, Nmin: 5.6, t: 1 / 200, tMin: 1 / 80,
       af: 'ONE SHOT · 1-point AF (на треть кадра в глубину)', drive: 'Single shooting; со штативом — Self-timer: 2 sec', meter: 'Evaluative',
@@ -157,7 +157,9 @@
       notes.push('Вспышка как заполняющий свет: убирает тени под глазами, яркость задаёт солнце.');
     } else {
       N = Math.max(S.fN, 2.8); t = indoor || S.id === 'action' ? 1 / 125 : 1 / 30;
-      iso = Math.min(3200, Math.max(200, isoFor(N, t, L.ev) / 2.5));
+      const isoBg = isoFor(N, t, L.ev) / 2.5;
+      iso = Math.min(1250, Math.max(200, isoBg));
+      if (isoBg > 1600) notes.push(`ISO ограничен ${snap(ISO, iso)}: лицо осветит вспышка, но комната за людьми выйдет темнее. Хочешь светлее фон — поднимай ISO до ${snap(ISO, Math.min(3200, isoBg))}.`);
       if (L.id === 'dark') { t = 1 / 125; iso = 400; }
       fec = indoor ? '0…+1/3' : '−1/3…−2/3';
       head = indoor ? 'Вверх-назад в потолок или белую стену за тобой (отражённая)' : 'Прямо, вспышка — главный свет; фон даст длинная shutter speed';
