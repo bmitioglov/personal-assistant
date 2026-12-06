@@ -89,6 +89,8 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
 @media(max-width:700px){#target .cols>div[style]{grid-column:auto!important}}
 #think .cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 #think .isot td:first-child{white-space:normal}
+#gel{margin:0}
+@media(min-width:1100px){#gel{grid-column:span 2}}
 .isot td{white-space:normal;text-align:left;vertical-align:top}.isot th{text-align:left}
 .isot td:first-child{white-space:nowrap;font-weight:600}
 .isot tr.on td{background:color-mix(in srgb,var(--red) 12%,transparent)}
@@ -159,6 +161,16 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
       <ul id="th-drills"></ul>
     </div>
   </div>
+</div></section>
+
+<section class="band ref" id="pro"><div class="wrap">
+  <h2>Как делают профи</h2>
+  <p class="sm" style="margin-top:-6px">Приёмы поверх базовых правил. Начни со стены сбоку и с правильного баланса белого под фильтр.</p>
+  <div class="gl" id="pro-list"><div class="how" id="gel">
+    <h3>Надел оранжевый фильтр — а всё оранжевое?</h3>
+    <p id="gel-why" style="margin:0 0 8px"></p>
+    <ol id="gel-fix"></ol>
+  </div></div>
 </div></section>
 
 <section class="band ref"><div class="wrap cols">
@@ -387,6 +399,9 @@ $('noise').innerHTML = E.NOISE_TIPS.map((t) => `<li>${esc(t)}</li>`).join('');
   $('th-flash').innerHTML = T.flash.map((x) => `<li>${esc(x)}</li>`).join('');
   $('th-fix').innerHTML = T.fix.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
   $('th-drills').innerHTML = T.drills.map((x) => `<li>${esc(x)}</li>`).join(''); }
+$('gel').insertAdjacentHTML('beforebegin', E.PRO.map((p) => `<article><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></article>`).join(''));
+$('gel-why').textContent = E.GEL.why;
+$('gel-fix').innerHTML = E.GEL.fix.map((x) => `<li>${esc(x)}</li>`).join('');
 $('gl').innerHTML = E.GLOSSARY.map((g) => `<article id="g-${g.id}"><h3>${esc(g.term)}</h3><p>${esc(g.what)}</p><ol>${g.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol></article>`).join('');
 $('flash').checked = st.flash; $('tripod').checked = st.tripod;
 document.addEventListener('click', (e) => {
