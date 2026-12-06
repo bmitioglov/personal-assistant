@@ -284,7 +284,22 @@
     'Снимай в RAW — Lightroom (Denoise) почти полностью чистит ISO 3200–6400. Для JPEG: вкладка с фотоаппаратом → «High ISO speed NR» → Standard.',
   ];
 
-  const api = { LIGHTS, SITS, GEAR, GLOSSARY, ISO_GUIDE, NOISE_TIPS, compute, fmtT, fmtN, fmtStops, ev };
+  // Куда ставить метку на exposure scale. 0 — норма, но камера всё усредняет до «серого».
+  const METER_TARGETS = [
+    { v: '0', where: 'Обычная сцена: свет ровный, ни очень светлых, ни очень тёмных больших участков', why: 'это и есть норма' },
+    { v: '+1/3', where: 'Светлый, воздушный стиль кадра', why: 'чуть светлее и мягче' },
+    { v: '+2/3…+1', where: 'Человек против света: окно или солнце за спиной', why: 'иначе лицо будет тёмным' },
+    { v: '+1', where: 'Снег, белый песок, белая стена на весь кадр', why: 'иначе белое выйдет серым' },
+    { v: '−1/3…−2/3', where: 'Закат, яркое небо', why: 'сохранить цвет неба' },
+    { v: '−2/3', where: 'Тёмная сцена, тёмный фон на весь кадр', why: 'иначе чёрное станет серым и шумным' },
+    { v: '−2/3…−1', where: 'Ночной город, огни, свечи, сцена', why: 'иначе огни выгорят, а ночь станет серой' },
+  ];
+  const METER_IGNORE = [
+    'Со вспышкой: шкала не учитывает свет вспышки — ISO ставь из шпаргалки и не подгоняй.',
+    'Пробный кадр выглядит хорошо, а метка не на нуле — верь снимку и histogram, а не метке.',
+  ];
+
+  const api = { LIGHTS, SITS, GEAR, GLOSSARY, ISO_GUIDE, NOISE_TIPS, METER_TARGETS, METER_IGNORE, compute, fmtT, fmtN, fmtStops, ev };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PhotoEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -85,6 +85,8 @@ kbd{font:600 13px Barlow;border:1px solid var(--line);border-bottom-width:2px;bo
 .gl article:target{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
 .gl p{margin:0 0 8px}.gl ol{margin:0;padding-left:20px}.gl li{margin-bottom:4px}
 a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
+.cols>div[style]{min-width:0}
+@media(max-width:700px){#target .cols>div[style]{grid-column:auto!important}}
 .isot td{white-space:normal;text-align:left;vertical-align:top}.isot th{text-align:left}
 .isot td:first-child{white-space:nowrap;font-weight:600}
 .isot tr.on td{background:color-mix(in srgb,var(--red) 12%,transparent)}
@@ -161,6 +163,18 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
       <li>В M-режиме ставь ISO вручную: авто-ISO со вспышкой непредсказуемо.</li>
       <li>Видоискатель со вспышкой может показывать темнее, чем будет: смотри на готовый кадр.</li>
     </ul>
+  </div>
+</div></section>
+
+<section class="band ref" id="target"><div class="wrap cols">
+  <div style="grid-column:span 2">
+    <h2>Куда ставить метку на exposure scale</h2>
+    <p class="sm" style="margin-top:-6px">0 — норма по мнению камеры, но она всё усредняет до «серого». Когда сцена заметно светлее или темнее обычной, правильная метка не на нуле.</p>
+    <div class="scroll"><table class="isot"><thead><tr><th>Метка</th><th>Сцена</th><th>Зачем</th></tr></thead><tbody id="tgt"></tbody></table></div>
+  </div>
+  <div>
+    <h2>Когда на метку не смотреть</h2>
+    <ul id="tgtno"></ul>
   </div>
 </div></section>
 
@@ -312,7 +326,7 @@ function how(r, fl, bias) {
     'Фон слишком тёмный — сделай shutter speed длиннее (но не дольше 1/30 с рук) или подними ISO на ступень.',
   ] : [
     `Поставь все три значения: <b>${esc(t.N)} · ${esc(t.t)} · ${esc(t.iso)}</b>.`,
-    `Внизу видоискателя есть exposure scale — линейка <b>−3 … 0 … +3</b>, а под ней маленькая <b>метка</b> (как красный треугольник на дисплее вверху этой страницы). Метка показывает, темнее или светлее выйдет кадр. Она должна стоять на <b>${esc(tgt)}</b>.`,
+    `Внизу видоискателя есть exposure scale — линейка <b>−3 … 0 … +3</b>, а под ней маленькая <b>метка</b> (как красный треугольник на дисплее вверху этой страницы). Метка показывает, темнее или светлее выйдет кадр. Она должна стоять на <b>${esc(tgt)}</b> (<a href="#target">когда не на нуле</a>).`,
     'Метка левее нуля (в минусе) — кадр будет тёмным: <b>подними ISO</b>. Правее нуля (в плюсе) — будет пересвечен: <b>опусти ISO</b>. Крути ISO, пока метка не встанет на место.',
     'Aperture и shutter speed не трогай — они отвечают за размытие фона и отсутствие смаза.',
     'Сделай пробный кадр и посмотри histogram.',
@@ -332,6 +346,8 @@ function dof(cur) {
 }
 
 $('ticks').innerHTML = ticks();
+$('tgt').innerHTML = E.METER_TARGETS.map((g) => `<tr><td>${esc(g.v)}</td><td>${esc(g.where)}</td><td>${esc(g.why)}</td></tr>`).join('');
+$('tgtno').innerHTML = E.METER_IGNORE.map((t) => `<li>${esc(t)}</li>`).join('');
 $('isot').innerHTML = E.ISO_GUIDE.map((g) => `<tr data-min="${g.min}" data-max="${g.max}"><td><span class="lv ${g.lvl}"></span>${esc(g.range)}</td><td>${esc(g.q)}</td><td>${esc(g.when)}</td></tr>`).join('');
 $('noise').innerHTML = E.NOISE_TIPS.map((t) => `<li>${esc(t)}</li>`).join('');
 $('gl').innerHTML = E.GLOSSARY.map((g) => `<article id="g-${g.id}"><h3>${esc(g.term)}</h3><p>${esc(g.what)}</p><ol>${g.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol></article>`).join('');
