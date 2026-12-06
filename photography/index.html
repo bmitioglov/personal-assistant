@@ -87,6 +87,8 @@ kbd{font:600 13px Barlow;border:1px solid var(--line);border-bottom-width:2px;bo
 a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
 .cols>div[style]{min-width:0}
 @media(max-width:700px){#target .cols>div[style]{grid-column:auto!important}}
+#think .cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+#think .isot td:first-child{white-space:normal}
 .isot td{white-space:normal;text-align:left;vertical-align:top}.isot th{text-align:left}
 .isot td:first-child{white-space:nowrap;font-weight:600}
 .isot tr.on td{background:color-mix(in srgb,var(--red) 12%,transparent)}
@@ -100,7 +102,7 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
   <h1>Шпаргалка M-режима</h1>
-  <p class="lead">Canon EOS RP, 50mm f/1.8 и вспышка EL-100. Выбери свет и сюжет — получишь стартовые aperture, shutter speed и ISO. Сделай пробный кадр и подстрой ISO по histogram.</p>
+  <p class="lead">Canon EOS RP, 50mm f/1.8 и вспышка EL-100. Выбери свет и сюжет — получишь стартовые aperture, shutter speed и ISO. Сделай пробный кадр и подстрой ISO по histogram. Почему цифры такие — в разделе <a href="#think">«Как думать»</a>.</p>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap top">
@@ -130,6 +132,31 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
     <ul class="notes" id="notes"></ul>
   </section>
 </div></main>
+
+<section class="band ref" id="think"><div class="wrap">
+  <h2>Как думать</h2>
+  <p class="sm" style="margin-top:-6px">Несколько правил, из которых выводится вся шпаргалка. Поймёшь их — цифры начнут угадываться сами.</p>
+  <div class="cols">
+    <div>
+      <h3>У каждой настройки две роли</h3>
+      <div class="scroll"><table class="isot"><thead><tr><th>Настройка</th><th>Светлее, если…</th><th>Побочный эффект</th></tr></thead><tbody id="th-roles"></tbody></table></div>
+      <p id="th-order" style="margin:10px 0 0"></p>
+    </div>
+    <div>
+      <h3>Со вспышкой — два источника света</h3>
+      <ul id="th-flash"></ul>
+    </div>
+    <div>
+      <h3>Пробный кадр: что не так → что крутить</h3>
+      <div class="scroll"><table class="isot"><thead><tr><th>Что не так</th><th>Что крутить</th></tr></thead><tbody id="th-fix"></tbody></table></div>
+      <p id="th-rule" style="margin:10px 0 0;font-weight:600"></p>
+    </div>
+    <div>
+      <h3>Закрепить за 5 минут</h3>
+      <ul id="th-drills"></ul>
+    </div>
+  </div>
+</div></section>
 
 <section class="band ref"><div class="wrap cols">
   <div>
@@ -350,6 +377,12 @@ $('tgt').innerHTML = E.METER_TARGETS.map((g) => `<tr><td>${esc(g.v)}</td><td>${e
 $('tgtno').innerHTML = E.METER_IGNORE.map((t) => `<li>${esc(t)}</li>`).join('');
 $('isot').innerHTML = E.ISO_GUIDE.map((g) => `<tr data-min="${g.min}" data-max="${g.max}"><td><span class="lv ${g.lvl}"></span>${esc(g.range)}</td><td>${esc(g.q)}</td><td>${esc(g.when)}</td></tr>`).join('');
 $('noise').innerHTML = E.NOISE_TIPS.map((t) => `<li>${esc(t)}</li>`).join('');
+{ const T = E.THINK;
+  $('th-roles').innerHTML = T.roles.map((r) => `<tr><td>${esc(r.k)}</td><td>${esc(r.brighter)}</td><td>${esc(r.side)}</td></tr>`).join('');
+  $('th-order').textContent = T.order; $('th-rule').textContent = T.rule;
+  $('th-flash').innerHTML = T.flash.map((x) => `<li>${esc(x)}</li>`).join('');
+  $('th-fix').innerHTML = T.fix.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+  $('th-drills').innerHTML = T.drills.map((x) => `<li>${esc(x)}</li>`).join(''); }
 $('gl').innerHTML = E.GLOSSARY.map((g) => `<article id="g-${g.id}"><h3>${esc(g.term)}</h3><p>${esc(g.what)}</p><ol>${g.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol></article>`).join('');
 $('flash').checked = st.flash; $('tripod').checked = st.tripod;
 document.addEventListener('click', (e) => {
