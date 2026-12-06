@@ -48,6 +48,22 @@ STEP 2 — Think like a real assistant, not a list printer. Reason over the data
   something looks like it needs a reply, say so.
 - Anything worth flagging (stale recurring calendar cruft, etc.).
 
+STEP 2.3 — CAMERA NUDGE (the user wants to take their camera out more; it tends to sit at
+home). Gear: Canon EOS RP + RF 50mm f/1.8 + Speedlite EL-100; the RP battery (LP-E17)
+drains fast, so charging is the usual blocker. Add ONE short line to Assistant Notes,
+in Russian, only when it fits:
+- On Fridays: "Выходные — заряди оба аккумулятора и возьми камеру на прогулку."
+- When today or tomorrow has a trip, travel, outing, visit, birthday, holiday or family
+  event on the calendar: name the event and nudge to charge both batteries tonight and
+  take the camera. If it is an evening/indoor family event, mention the C1 «дома вечером»
+  preset and bouncing the EL-100 flash off the ceiling; if it is travel, mention the
+  "из окна поезда/машины" settings (1/1000, lens against the glass).
+- On the first Sunday of the month: suggest picking ~10 best photos of the month to print
+  or share with family.
+Link the cheat sheet when useful: https://claude.ai/artifact/CWR7dD1bt686cwjzTFx7rs
+Never more than one camera line per briefing; skip it on other days. Honor anything about
+the camera in `notes.md` (e.g. "camera nudges off").
+
 STEP 2.5 — CONTENT-AWARE INBOX TRIAGE. Run `python3 inbox_cleanup.py --list-unread`.
 It prints JSON: each unread inbox message with `uid`, `from`, `subject`, `snippet`.
 Read each one and decide keep-vs-archive by what it actually says, not just the sender:

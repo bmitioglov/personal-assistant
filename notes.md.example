@@ -38,5 +38,10 @@ Copy this file to `notes.md` and replace the examples below with your own.
 <!-- e.g. "Expecting a package this week — flag the delivery." -->
 <!-- e.g. "Renew passport before August." -->
 
+## Camera
+<!-- The briefing nudges to charge batteries / take the camera (STEP 2.3 in
+     briefing_prompt.md). e.g. "Camera nudges off until September." or
+     "Remind me on Thursdays instead of Fridays." -->
+
 ## Temporary context (remember to clear)
 <!-- e.g. "On vacation Jul 10–15 — go light, skip work email." -->
