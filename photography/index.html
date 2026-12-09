@@ -121,18 +121,38 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
 .les label{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}
 .les label input{width:20px;height:20px;accent-color:var(--red);margin:0}
 @media(max-width:600px){.les .b{padding-left:16px}}
+.toc{position:sticky;top:0;z-index:30;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:8px max(4vw,16px);box-shadow:0 1px 0 var(--line)}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;line-height:1.3;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--chip)}
+.toc a:hover{border-color:var(--ink)}
+.toc a[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+section,main,header{scroll-margin-top:60px}
+@media(min-width:1720px){.toc{position:fixed;top:28px;left:max(16px,calc(50% - 860px));width:190px;flex-direction:column;overflow:visible;background:none;padding:0;box-shadow:none}
+.toc a{border-radius:8px;border-color:transparent;background:none}.toc a:hover{background:var(--chip);border-color:var(--line)}
+section,main,header{scroll-margin-top:20px}}
+.scales{display:grid;gap:14px;margin:0 0 26px;padding:16px 18px;border-radius:14px;border:2px solid var(--ink)}
+.scales h3{font-size:18px;margin:0}
+.scales p{margin:0}
+.sc b{font-size:15px}.sc span.d{color:var(--mute);font-size:14px;margin-left:8px}
+.sc .row{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.sc .row i{font:500 15px/1 "Barlow Condensed",Barlow,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;padding:6px 7px;border-radius:6px;background:var(--chip);color:var(--mute)}
+.sc .row i.f{background:var(--lcd);color:var(--lcdink);font-weight:600}
+.sc .h{font-size:14px;color:var(--mute)}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "c" "d"}.scene{min-height:300px;margin-bottom:20px}}
-@media(max-width:600px){.lcd{margin:10px;padding:12px}.read{font-size:clamp(34px,11vw,48px)}.grid{grid-template-columns:minmax(0,1fr)}.scene{position:sticky;top:0;z-index:2;min-height:0;padding-top:36px;border-radius:0 0 14px 14px;margin:0 calc(-1 * max(4vw,16px))}table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:600px){.lcd{margin:10px;padding:12px}.read{font-size:clamp(34px,11vw,48px)}.grid{grid-template-columns:minmax(0,1fr)}.scene{position:sticky;top:50px;z-index:2;min-height:0;padding-top:36px;border-radius:0 0 14px 14px;margin:0 calc(-1 * max(4vw,16px))}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.ticks b,.lprog .bar i{transition:none}}
 </style>
 </head>
 <body>
+<nav class="toc" id="toc" aria-label="Разделы">
+  <a href="#tool">Подбор настроек</a><a href="#lessons">Уроки</a><a href="#think">Как думать</a><a href="#pro">Как делают профи</a><a href="#setup">Настройка камеры</a><a href="#target">Exposure scale</a><a href="#iso">ISO и шум</a><a href="#glossary">Где что на RP</a><a href="#dof">DOF</a><a href="#fix">Если кадр…</a>
+</nav>
 <header class="band" style="padding-bottom:0"><div class="wrap">
   <h1>Шпаргалка M-режима</h1>
   <p class="lead">Canon EOS RP, 50mm f/1.8 и вспышка EL-100. Выбери свет и сюжет — получишь стартовые aperture, shutter speed и ISO. Сделай пробный кадр и подстрой ISO по histogram. Почему цифры такие — в разделе <a href="#think">«Как думать»</a>. Учиться по шагам — <a href="#lessons">уроки</a>.</p>
 </div></header>
 
-<main class="band" style="padding-top:0"><div class="wrap top">
+<main class="band" style="padding-top:0" id="tool"><div class="wrap top">
   <div class="scene" aria-live="polite">
     <svg id="sky" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
     <div class="lcd">
@@ -164,6 +184,7 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
   <h2>Уроки</h2>
   <p class="sm" style="margin-top:-6px">Задания по порядку: каждое — одна сцена и одна вещь, которую меняешь. Делай урок, пока не выполнишь «зачёт», и отмечай. Отметки хранятся только в этом браузере.</p>
   <div class="lprog"><span id="lcount">0 из 0</span><div class="bar" aria-hidden="true"><i id="lbar" style="width:0"></i></div></div>
+  <div class="scales" id="scales"></div>
   <div id="lblocks"></div>
 </div></section>
 
@@ -205,11 +226,11 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
   </div></div>
 </div></section>
 
-<section class="band ref"><div class="wrap cols">
+<section class="band ref" id="setup"><div class="wrap cols">
   <div>
     <h2>Настрой камеру один раз</h2>
     <ol>
-      <li>Режим <b>M</b> на диске. Верхний диск у спуска — shutter speed, задний диск — aperture.</li>
+      <li>Режим <b>M</b> на диске. Main Dial (у кнопки спуска) — shutter speed, Quick Control Dial (второй диск сверху) — aperture. Один щелчок — 1/3 ступени.</li>
       <li>Кольцо на объективе — переключи в CONTROL и назначь на <b>ISO</b>: тогда shutter speed, aperture и ISO под тремя пальцами (<a href="#g-ring">как</a>).</li>
       <li>«Image quality» — <b>RAW</b> (или RAW+JPEG): white balance и ±1 ступень экспозиции исправишь потом.</li>
       <li>«AF method» — <b>Face+Tracking</b>, «Eye Detection AF» — <b>Enable</b>.</li>
@@ -269,13 +290,13 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
   <div class="gl" id="gl"></div>
 </div></section>
 
-<section class="band ref"><div class="wrap">
+<section class="band ref" id="dof"><div class="wrap">
   <h2>Depth of field (DOF) 50 мм</h2>
   <p class="sm" style="margin-top:-6px">Что будет резким при фокусе на расстоянии слева (полный кадр). Выделена текущая aperture.</p>
   <div class="scroll"><table id="dof"></table></div>
 </div></section>
 
-<section class="band ref"><div class="wrap cols">
+<section class="band ref" id="fix"><div class="wrap cols">
   <div>
     <h2>Если кадр…</h2>
     <ul>
@@ -449,6 +470,8 @@ render();
 
 const LD = window.LESSONS_DATA;
 if (LD) {
+  $('scales').innerHTML = `<h3>Значения на твоей RP</h3><p class="sm" style="margin:0">Один щелчок диска — 1/3 ступени, следующее число в ряду. Три щелчка — одна ступень: кадр вдвое светлее или темнее. Тёмные числа — целые ступени.</p>` +
+    LD.SCALES.map((c) => `<div class="sc"><b>${esc(c.name)}</b><span class="d">${esc(c.dial)}</span><div class="row">${c.vals.map((v) => `<i${c.full.includes(v) ? ' class="f"' : ''}>${esc(v)}</i>`).join('')}</div><p class="h">${esc(c.hint)}</p></div>`).join('');
   let done = {};
   try { done = JSON.parse(localStorage.getItem('photo-lessons') || '{}') || {}; } catch (e) {}
   let n = 0;
@@ -475,6 +498,19 @@ if (LD) {
   const h = location.hash.slice(1);
   if (h && h.startsWith('l-') && $(h)) { $(h).open = true; $(h).scrollIntoView(); }
 }
+
+const tocLinks = [...document.querySelectorAll('#toc a')];
+const spy = new IntersectionObserver((ents) => {
+  for (const en of ents) if (en.isIntersecting) {
+    const id = en.target.id;
+    for (const a of tocLinks) {
+      const on = a.getAttribute('href') === '#' + id;
+      a.setAttribute('aria-current', on ? 'true' : 'false');
+      if (on && innerWidth < 1720) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }
+}, { rootMargin: '-20% 0px -70% 0px' });
+for (const a of tocLinks) { const t = $(a.getAttribute('href').slice(1)); if (t) spy.observe(t); }
 }
 </script>
 </body>
