@@ -8,9 +8,3 @@ archive_uids.txt
 unsub_suggested.txt
 *.log
 .claude/settings.local.json
-# Shared assistant instructions (no personal data) — tracked, unlike the local CLAUDE.md
-!.claude/CLAUDE.md
-# Personal memory stays on this machine only; templates (*.example) are tracked
-memory/me.md
-memory/now.md
-memory/log.md
