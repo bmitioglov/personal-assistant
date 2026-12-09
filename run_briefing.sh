@@ -17,6 +17,10 @@ export PATH="$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 echo "[$(date '+%Y-%m-%d %H:%M:%S %Z')] run start" >> "$LOG"
 rm -f "$DIR/payload.json" "$DIR/archive_uids.txt"
 
+# --- 0a. Pick up code/prompt changes pushed from other devices (memory/ is local-only). ---
+# Non-fatal: if offline or the branch has diverged, we just use what is on disk.
+git pull --ff-only --quiet >> "$LOG" 2>&1 || echo "[$(date '+%H:%M:%S')] git pull skipped" >> "$LOG"
+
 # --- 0. Keep the inbox clean: archive+label known bulk/noise senders. ---
 # Reversible (archived mail stays in All Mail). Sender list lives in inbox_cleanup.py.
 /usr/bin/python3 inbox_cleanup.py --declutter --yes >> "$LOG" 2>&1
