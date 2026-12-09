@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Шпаргалка M-режима</title>
+<meta name="claude:search" content="Шпаргалка ручного режима для Canon EOS RP с объективом 50mm и вспышкой EL-100: выбираешь свет и сюжет и получаешь выдержку, aperture и ISO на экране в стиле дисплея камеры. Есть курс из уроков-заданий по фотографии с отметками пройденного, правила экспозиции, таблицы ISO и глубины резкости.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -96,15 +97,39 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
 .isot tr.on td{background:color-mix(in srgb,var(--red) 12%,transparent)}
 .lv{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
 .lv.ok{background:#2f9e5b}.lv.mid{background:#e0a100}.lv.hi{background:#e06a00}.lv.bad{background:var(--red)}
+.lprog{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-weight:600}
+.lprog .bar{flex:1;max-width:420px;height:10px;border-radius:99px;background:var(--chip);border:1px solid var(--line);overflow:hidden}
+.lprog .bar i{display:block;height:100%;background:var(--red);transition:width .35s}
+.lblock{margin:0 0 26px}.lblock>h3{font:600 22px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:0 0 2px}
+.lblock>p{margin:0 0 12px;color:var(--mute)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;align-items:start}
+.les{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.les.done{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.les summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;min-height:44px}
+.les summary::-webkit-details-marker{display:none}
+.les summary:focus-visible{outline:3px solid var(--red);outline-offset:-3px;border-radius:14px}
+.les .n{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 18px "Barlow Condensed",sans-serif;background:var(--chip);border:1px solid var(--line)}
+.les.done .n{background:var(--red);border-color:var(--red);color:#fff}
+.les .t{font-weight:700;font-size:17px;line-height:1.25}
+.les .t small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}
+.les .g{color:var(--mute);font-size:15px;line-height:1.4}
+.les .b{padding:0 16px 16px 62px}
+.les ol{margin:0 0 10px;padding-left:20px}.les li{margin-bottom:4px}
+.les .k{margin:0 0 8px;font-size:15px}.les .k b{display:block;font-size:13px;color:var(--mute)}
+.les .pass{padding:10px 12px;border-radius:10px;background:var(--chip);margin:0 0 10px}
+.les .pass b{display:block;font-size:13px;color:var(--mute)}
+.les label{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}
+.les label input{width:20px;height:20px;accent-color:var(--red);margin:0}
+@media(max-width:600px){.les .b{padding-left:16px}}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "c" "d"}.scene{min-height:300px;margin-bottom:20px}}
 @media(max-width:600px){.lcd{margin:10px;padding:12px}.read{font-size:clamp(34px,11vw,48px)}.grid{grid-template-columns:minmax(0,1fr)}.scene{position:sticky;top:0;z-index:2;min-height:0;padding-top:36px;border-radius:0 0 14px 14px;margin:0 calc(-1 * max(4vw,16px))}table{font-size:13px}th,td{padding:6px 4px}}
-@media(prefers-reduced-motion:reduce){.ticks b{transition:none}}
+@media(prefers-reduced-motion:reduce){.ticks b,.lprog .bar i{transition:none}}
 </style>
 </head>
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
   <h1>Шпаргалка M-режима</h1>
-  <p class="lead">Canon EOS RP, 50mm f/1.8 и вспышка EL-100. Выбери свет и сюжет — получишь стартовые aperture, shutter speed и ISO. Сделай пробный кадр и подстрой ISO по histogram. Почему цифры такие — в разделе <a href="#think">«Как думать»</a>.</p>
+  <p class="lead">Canon EOS RP, 50mm f/1.8 и вспышка EL-100. Выбери свет и сюжет — получишь стартовые aperture, shutter speed и ISO. Сделай пробный кадр и подстрой ISO по histogram. Почему цифры такие — в разделе <a href="#think">«Как думать»</a>. Учиться по шагам — <a href="#lessons">уроки</a>.</p>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap top">
@@ -134,6 +159,13 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
     <ul class="notes" id="notes"></ul>
   </section>
 </div></main>
+
+<section class="band ref" id="lessons"><div class="wrap">
+  <h2>Уроки</h2>
+  <p class="sm" style="margin-top:-6px">Задания по порядку: каждое — одна сцена и одна вещь, которую меняешь. Делай урок, пока не выполнишь «зачёт», и отмечай. Отметки хранятся только в этом браузере.</p>
+  <div class="lprog"><span id="lcount">0 из 0</span><div class="bar" aria-hidden="true"><i id="lbar" style="width:0"></i></div></div>
+  <div id="lblocks"></div>
+</div></section>
 
 <section class="band ref" id="think"><div class="wrap">
   <h2>Как думать</h2>
@@ -265,6 +297,7 @@ a{color:var(--red)}dt a{color:var(--mute);text-decoration-style:dotted}
 <p class="band sm" style="padding-top:0;margin:0"><span class="wrap" style="display:block">Значения — расчёт по типичной освещённости (EV) и всегда стартовая точка. Объектив подразумевается RF 50mm f/1.8 STM; с EF 50mm f/1.8 через адаптер всё то же.</span></p>
 
 <script src="engine.js"></script>
+<script src="lessons.js"></script>
 <script>
 {
 const E = window.PhotoEngine;
@@ -412,6 +445,35 @@ document.addEventListener('click', (e) => {
 $('flash').addEventListener('change', (e) => { st.flash = e.target.checked; render(); });
 $('tripod').addEventListener('change', (e) => { st.tripod = e.target.checked; render(); });
 render();
+
+const LD = window.LESSONS_DATA;
+if (LD) {
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem('photo-lessons') || '{}') || {}; } catch (e) {}
+  let n = 0;
+  $('lblocks').innerHTML = LD.BLOCKS.map((b) => `<div class="lblock"><h3>${esc(b.name)}</h3><p>${esc(b.note)}</p><div class="lgrid">${
+    LD.LESSONS.filter((l) => l.block === b.id).map((l) => { n++; return `<details class="les${done[l.id] ? ' done' : ''}" id="${l.id}">
+      <summary><span class="n">${n}</span><span class="t">${esc(l.title)}<small>${esc(l.time)}</small></span><span class="g">${esc(l.goal)}</span></summary>
+      <div class="b"><ol>${l.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+      <p class="k"><b>На что смотреть</b>${esc(l.look)}</p>
+      <p class="pass"><b>Зачёт</b>${esc(l.pass)}</p>
+      <label><input type="checkbox" data-les="${l.id}"${done[l.id] ? ' checked' : ''}> Сделал</label></div></details>`; }).join('')}</div></div>`).join('');
+  const prog = () => {
+    const c = LD.LESSONS.filter((l) => done[l.id]).length;
+    $('lcount').textContent = `${c} из ${LD.LESSONS.length}`;
+    $('lbar').style.width = `${(c / LD.LESSONS.length) * 100}%`;
+  };
+  prog();
+  $('lblocks').addEventListener('change', (e) => {
+    const id = e.target.dataset.les; if (!id) return;
+    if (e.target.checked) done[id] = true; else delete done[id];
+    e.target.closest('.les').classList.toggle('done', e.target.checked);
+    try { localStorage.setItem('photo-lessons', JSON.stringify(done)); } catch (err) {}
+    prog();
+  });
+  const h = location.hash.slice(1);
+  if (h && h.startsWith('l-') && $(h)) { $(h).open = true; $(h).scrollIntoView(); }
+}
 }
 </script>
 </body>
