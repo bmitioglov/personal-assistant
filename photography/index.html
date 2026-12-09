@@ -480,6 +480,7 @@ if (LD) {
       <summary><span class="n">${n}</span><span class="t">${esc(l.title)}<small>${esc(l.time)}</small></span><span class="g">${esc(l.goal)}</span></summary>
       <div class="b"><ol>${l.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
       <p class="k"><b>На что смотреть</b>${esc(l.look)}</p>
+      ${l.use ? `<p class="k"><b>Где пригодится</b>${esc(l.use)}</p>` : ''}
       <p class="pass"><b>Зачёт</b>${esc(l.pass)}</p>
       <label><input type="checkbox" data-les="${l.id}"${done[l.id] ? ' checked' : ''}> Сделал</label></div></details>`; }).join('')}</div></div>`).join('');
   const prog = () => {
