@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Шпаргалка M-режима</title>
-<meta name="claude:search" content="Шпаргалка ручного режима для Canon EOS RP с объективом 50mm и вспышкой EL-100: выбираешь свет и сюжет и получаешь shutter speed, aperture и ISO на экране в стиле дисплея камеры. Есть курс из уроков-заданий по фотографии с отметками пройденного, правила экспозиции, таблицы ISO и глубины резкости.">
+<title>Photography</title>
+<meta name="claude:search" content="Photography — шпаргалка ручного режима для Canon EOS RP с объективом 50mm и вспышкой EL-100: выбираешь свет и сюжет и получаешь shutter speed, aperture и ISO на экране в стиле дисплея камеры. Есть курс из уроков-заданий по фотографии с отметками пройденного, правила экспозиции, таблицы ISO и глубины резкости.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -17,6 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#141414,#ecebe8);--mute:light-dark(#5d6168,#9a9ea6);--line:light-dark(#e3e3e0,#26282c);--chip:light-dark(#f2f2f0,#1b1c1f);--red:light-dark(#d02a1e,#ff5546);--lcd:#0c0d0e;--lcdink:#f4f3ee;--warn:light-dark(#fff3e6,#2a1c10);--warnink:light-dark(#8a3b00,#ffb877)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
@@ -49,6 +50,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 .ticks i.m{height:14px;background:#d7d8da}
 .ticks b{position:absolute;bottom:-9px;width:0;height:0;border:7px solid transparent;border-bottom-color:var(--red);transform:translateX(-7px);transition:left .35s}
 .ticks em{position:absolute;top:-4px;font:500 12px Barlow;font-style:normal;transform:translateX(-50%);color:#9ea1a6}
+.sub2{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:12px;padding-top:10px;border-top:1px solid #33363a;font:600 clamp(24px,3.2vw,34px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.sub2 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub2 span.off{color:#6d7075}
+.sub2 small{display:block;font:500 13px/1.3 Barlow,sans-serif;color:#a8abb0;margin-top:4px;white-space:normal}
 .flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .flags span{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:#26282b;color:#e8e8e6}
 .flags span.r{background:var(--red);color:#fff}
@@ -138,6 +143,11 @@ section,main,header{scroll-margin-top:20px}}
 .sc .row i{font:500 15px/1 "Barlow Condensed",Barlow,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;padding:6px 7px;border-radius:6px;background:var(--chip);color:var(--mute)}
 .sc .row i.f{background:var(--lcd);color:var(--lcdink);font-weight:600}
 .sc .h{font-size:14px;color:var(--mute)}
+.fdir{margin:0 0 14px;padding:12px 14px;border-radius:12px;border:2px solid var(--red);background:color-mix(in srgb,var(--red) 7%,var(--bg))}
+.fdir h2{font:600 20px/1.15 "Barlow Condensed",Barlow,sans-serif;margin:0 0 8px}
+.fdir ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px 18px}
+.fdir li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;font-size:15px;line-height:1.35}
+.fdir svg{width:40px;height:32px}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "c" "d"}.scene{min-height:300px;margin-bottom:20px}}
 @media(max-width:600px){.lcd{margin:10px;padding:12px}.read{font-size:clamp(34px,11vw,48px)}.grid{grid-template-columns:minmax(0,1fr)}.scene{position:sticky;top:50px;z-index:2;min-height:0;padding-top:36px;border-radius:0 0 14px 14px;margin:0 calc(-1 * max(4vw,16px))}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.ticks b,.lprog .bar i{transition:none}}
@@ -148,7 +158,14 @@ section,main,header{scroll-margin-top:20px}}
   <a href="#tool">Подбор настроек</a><a href="#lessons">Уроки</a><a href="#think">Как думать</a><a href="#pro">Как делают профи</a><a href="#setup">Настройка камеры</a><a href="#target">Exposure scale</a><a href="#iso">ISO и шум</a><a href="#glossary">Где что на RP</a><a href="#dof">DOF</a><a href="#fix">Если кадр…</a>
 </nav>
 <header class="band" style="padding-bottom:0"><div class="wrap">
-  <h1>Шпаргалка M-режима</h1>
+  <div class="fdir" role="note">
+    <h2>Перед съёмкой: куда смотрит вспышка?</h2>
+    <ul>
+      <li><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="3" y="18" width="14" height="10" rx="2" fill="currentColor"/><rect x="5" y="8" width="12" height="9" rx="2" fill="currentColor"/><path d="M20 12.5h15m-5-5 5 5-5 5" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Улица, ночь:</b> голова горизонтально, прямо на человека. В небо нельзя: свету не от чего отразиться, он уходит впустую.</span></li>
+      <li><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 3h36" stroke="currentColor" stroke-width="2"/><rect x="13" y="20" width="14" height="10" rx="2" fill="currentColor"/><rect x="14" y="8" width="12" height="11" rx="2" fill="currentColor"/><path d="M20 7V6m-4 2-3-3m11 3 3-3" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg><span><b>Дома:</b> голова в потолок или в стену сбоку — если они светлые, а потолок невысокий.</span></li>
+    </ul>
+  </div>
+  <h1>Photography</h1>
   <p class="lead">Canon EOS RP, 50mm f/1.8 и вспышка EL-100. Выбери свет и сюжет — получишь стартовые aperture, shutter speed и ISO. Сделай пробный кадр и подстрой ISO по histogram. Почему цифры такие — в разделе <a href="#think">«Как думать»</a>. Учиться по шагам — <a href="#lessons">уроки</a>.</p>
 </div></header>
 
@@ -158,6 +175,7 @@ section,main,header{scroll-margin-top:20px}}
     <div class="lcd">
       <div class="read"><span id="rN">f/2</span><span id="rT">1/250</span><span id="rI">ISO 400</span></div>
       <div class="scale"><span>Exposure</span><div class="ticks" id="ticks"></div><span id="bias">0</span></div>
+      <div class="sub2"><span id="rF">—</span><span id="rW">AWB</span></div>
       <div class="flags" id="flags"></div>
     </div>
   </div>
@@ -169,8 +187,8 @@ section,main,header{scroll-margin-top:20px}}
     <p class="lbl">Надевать вспышку?</p>
     <div class="adv" id="adv"></div>
     <div class="tog">
-      <label><input type="checkbox" id="flash"> Надел вспышку</label>
-      <label><input type="checkbox" id="tripod"> Использую штатив</label>
+      <label id="flashL"><input type="checkbox" id="flash"> <span id="flashT">Надел вспышку</span></label>
+      <label id="tripodL"><input type="checkbox" id="tripod"> <span id="tripodT">Использую штатив</span></label>
     </div>
   </section>
   <section class="det">
@@ -310,7 +328,7 @@ section,main,header{scroll-margin-top:20px}}
     <h2>Цвет «не тот»</h2>
     <ul>
       <li><b>Синие лица</b> в тени и в пасмурный день — white balance «Shade» или «Cloudy».</li>
-      <li><b>Оранжевая квартира</b> — «Tungsten light» или AWB «White priority»; хочешь уют — оставь AWB «Ambience priority».</li>
+      <li><b>Вечером дома</b> — «Cloudy»: тёплый свет ламп, как видят глаза. Слишком оранжево — «Daylight» или K 4000–4500. «Tungsten light» вычищает тепло до белого и холодного, а лица со вспышкой уходят в голубой.</li>
       <li><b>Закат вышел блёклым</b> — AWB съел цвет, ставь «Daylight».</li>
       <li><b>Днём хочется теплее</b> — white balance «Cloudy» или «Shade»: камера «греет» кадр, думая, что свет синий. Тоньше — через Q на WB нажми INFO и сдвинь коррекцию к A (amber). В RAW можно и потом: ползунок температуры вправо.</li>
     </ul>
@@ -325,7 +343,7 @@ section,main,header{scroll-margin-top:20px}}
 const E = window.PhotoEngine;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-let st = { light: 'golden', sit: 'portrait', flash: false, tripod: false };
+let st = { light: 'golden', sit: 'portrait', flash: false, noFlash: false, tripod: false };
 try { st = Object.assign(st, JSON.parse(localStorage.getItem('photo-m') || '{}')); } catch (e) {}
 
 const SKY = {
@@ -376,7 +394,14 @@ function ticks() {
 
 function render() {
   try { localStorage.setItem('photo-m', JSON.stringify(st)); } catch (e) {}
-  const r = E.compute(st.light, st.sit, { flash: st.flash, tripod: st.tripod });
+  // Вспышка решается сама: «нужна» — считаем с ней сразу (галочка «Снимаю без вспышки» отменяет),
+  // «по желанию» — галочка «Надел вспышку», «не нужна» — галочки нет.
+  const lvl = E.compute(st.light, st.sit, { tripod: st.tripod }).advice.lvl;
+  const useFlash = lvl === 'need' ? !st.noFlash : lvl === 'helps' ? st.flash : false;
+  const r = E.compute(st.light, st.sit, { flash: useFlash, tripod: st.tripod });
+  $('flashL').hidden = lvl === 'no';
+  $('flashT').textContent = lvl === 'need' ? 'Снимаю без вспышки' : 'Надел вспышку';
+  $('flash').checked = lvl === 'need' ? st.noFlash : st.flash;
   $('lights').innerHTML = E.LIGHTS.map((l) => `<button type="button" data-l="${l.id}" aria-pressed="${l.id === st.light}">${esc(l.name)}<small>${esc(l.sub)}</small></button>`).join('');
   $('sits').innerHTML = E.SITS.map((s) => `<button type="button" data-s="${s.id}" aria-pressed="${s.id === st.sit}">${esc(s.name)}<small>${esc(s.sub)}</small></button>`).join('');
   $('rN').innerHTML = `${esc(r.text.N)}<small>aperture</small>`;
@@ -388,14 +413,21 @@ function render() {
   $('mark').style.left = (Math.max(-3, Math.min(3, bias)) + 3) / 6 * 100 + '%';
   $('bias').textContent = E.fmtStops(bias);
   const flags = [];
-  if (fl) flags.push(r.advice.lvl === 'no' ? ['', 'Посчитано со вспышкой (она тут не нужна)'] : ['r', 'Посчитано со вспышкой · E-TTL']);
-  else if (r.advice.lvl === 'need') flags.push(['r', 'Надень вспышку']);
+  if (fl) flags.push(lvl === 'need' ? ['r', 'Надень вспышку · посчитано с ней'] : ['r', 'Со вспышкой · E-TTL']);
+  else if (lvl === 'need') flags.push(['r', 'Без вспышки — будет шум или смаз']);
+  else flags.push(['', lvl === 'helps' ? 'Без вспышки · можно надеть' : 'Без вспышки — она тут не поможет']);
   const adv = $('adv'), A = r.advice, tag = { need: 'Нужна', helps: 'По желанию', no: 'Не нужна' }[A.lvl];
   adv.className = 'adv ' + A.lvl;
-  adv.innerHTML = `<b>${tag}</b><span>${esc(A.text)}${A.lvl === 'need' && !st.flash ? ' Надел — поставь галочку «Надел вспышку» ниже, цифры пересчитаются.' : ''}${A.lvl === 'no' && st.flash && fl ? ' Галочка «Надел вспышку» сейчас стоит, поэтому цифры вверху посчитаны со вспышкой. Сними галочку — получишь настройки без неё.' : ''}${A.lvl !== 'no' && st.flash ? ' Галочка стоит — цифры вверху уже посчитаны со вспышкой.' : ''}</span>`;
+  adv.innerHTML = `<b>${tag}</b><span>${esc(A.text)}${A.lvl === 'need' ? (fl ? ' Цифры вверху уже посчитаны со вспышкой.' : ' Цифры вверху — без вспышки: сними галочку ниже, чтобы вернуть расчёт с ней.') : ''}${A.lvl === 'helps' ? (fl ? ' Цифры вверху посчитаны со вспышкой.' : ' Надел — поставь галочку ниже, цифры пересчитаются.') : ''}</span>`;
   if (fl && fl.hss) flags.push(['r', 'HSS']);
   if (r.tripod) flags.push(['', 'Штатив · Self-timer 2 sec']);
-  flags.push(['', r.wb.split(' (')[0].split(' —')[0]]);
+  else if (r.tripodRec) flags.push(['r', 'Штатив recommended']);
+  $('tripodL').hidden = !r.tripodUseful;
+  $('tripodT').innerHTML = r.tripodRec ? 'Использую штатив <b style="color:var(--red)">· recommended</b>' : 'Использую штатив';
+  const wbName = r.wb.split(' (')[0].split(' —')[0].split(' или')[0], wbK = (r.wb.match(/≈?\d{4}K/) || [''])[0];
+  $('rW').innerHTML = `${esc(wbName)}<small>white balance${wbK ? ' · ' + esc(wbK) : ''}</small>`;
+  $('rF').className = fl ? '' : 'off';
+  $('rF').innerHTML = fl ? `${esc(fl.fec.split(' (')[0])}<small>поправка вспышки (FEC)</small>` : `—<small>FEC · без вспышки</small>`;
   $('flags').innerHTML = flags.map(([c, t]) => `<span class="${c}">${esc(t)}</span>`).join('');
   const spec = [
     ['White balance', r.wb, 'wb'], ['AF', r.af, 'af'], ['Drive mode', r.drive, 'drive'],
@@ -464,7 +496,7 @@ document.addEventListener('click', (e) => {
   if (b.dataset.l) st.light = b.dataset.l; else st.sit = b.dataset.s;
   render(); document.querySelector(`[data-${b.dataset.l ? 'l' : 's'}="${b.dataset.l || b.dataset.s}"]`).focus();
 });
-$('flash').addEventListener('change', (e) => { st.flash = e.target.checked; render(); });
+$('flash').addEventListener('change', (e) => { if ($('flashT').textContent === 'Снимаю без вспышки') st.noFlash = e.target.checked; else st.flash = e.target.checked; render(); });
 $('tripod').addEventListener('change', (e) => { st.tripod = e.target.checked; render(); });
 render();
 

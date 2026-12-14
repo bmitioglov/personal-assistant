@@ -46,8 +46,8 @@
       wb: 'AWB или Daylight',
       tip: 'Поставь человека под 45° к окну, с теневой стороны — белый лист или стена вместо отражателя. В вагоне или машине трясёт: shutter speed не длиннее 1/125.' },
     { id: 'lamps', name: 'В помещении вечером', sub: 'лампы, вагон вечером, кафе', ev: 5,
-      wb: 'Tungsten light (≈3200K) или AWB White priority (AWBW)',
-      tip: 'Не смешивай свет: тёплые лампы + голубое окно дают грязный цвет. Выключи одно из двух.' },
+      wb: 'Cloudy (≈6000K) — тёплый свет, как видят глаза',
+      tip: 'White balance Cloudy оставляет тёплый свет ламп, как в жизни. Tungsten light, наоборот, вычищает тепло: кадр выходит белым и холодным, а лица со вспышкой — голубоватыми. Слишком оранжево — Daylight или K 4000–4500. Не смешивай свет: тёплые лампы + голубое окно дают грязный цвет.' },
     { id: 'night', name: 'Ночной город', sub: 'фонари, витрины, вывески', ev: 5,
       wb: 'AWB или K 3800',
       tip: 'Экспонируй по огням, а не по чёрному небу, иначе фонари выгорят: exposure scale −2/3.', bias: -2 / 3 },
@@ -157,7 +157,7 @@
       const isoSync = isoFor(N, 1 / 160, L.ev);
       if (hss && isoSync >= 100) { t = 1 / 160; iso = isoSync; hss = false; notes.push('Shutter speed 1/160 — в пределах синхронизации RP (1/180), вспышка работает на полную мощность без HSS.'); }
       fec = L.id === 'golden' ? '−1/3…0' : '−1…−2/3';
-      head = 'Прямо на человека, рассеиватель-«шторку» не обязательно';
+      head = 'Горизонтально, прямо на человека — не в небо';
       notes.push('Вспышка как заполняющий свет: убирает тени под глазами, яркость задаёт солнце.');
     } else {
       N = Math.max(S.fN, 2.8);
@@ -171,14 +171,14 @@
       } else iso = Math.min(1250, Math.max(200, isoFor(N, t, L.ev) / 2.5));
       if (L.id === 'dark') { t = 1 / 125; iso = 400; }
       fec = indoor ? '−2/3 (−1, если вспышку видно; −1/3, если лица тёмные)' : '−1/3…−2/3';
-      head = indoor ? 'Вверх-назад в потолок или белую стену за тобой (отражённая)' : 'Прямо, вспышка — главный свет; фон даст длинная shutter speed';
+      head = indoor ? 'Вверх-назад в потолок или белую стену за тобой (отражённая)' : 'Горизонтально, прямо на человека — не в небо: свету не от чего отразиться. Фон даст длинная shutter speed';
       if (!indoor && t >= 1 / 60 && L.id !== 'dark') notes.push(`«Протягивание» shutter speed ${fmtT(t)}: вспышка заморозит человека, а огни фона успеют проявиться.`);
       if (indoor) notes.push(`Уютный баланс: ISO и shutter speed ${fmtT(t)} делают комнату почти нормальной по яркости (≈ −2/3 по метке), торшер остаётся главным светом, а вспышка с поправкой −2/3 только подсвечивает лица. Так кадр не выглядит «вспышечным».`);
     }
     const r = { N: snap(AP, N), t: snap(SH, t), iso: snap(ISO, iso) };
     const reach = (GEAR.gn * Math.sqrt(r.iso / 100)) / r.N;
     return { ...r, hss: hss || r.t < GEAR.sync - 1e-9, mode: 'E-TTL', fec, head,
-      reach: hss ? 'в HSS мощность падает в разы: держись ближе 2–3 м' : `прямо ≈ ${Math.round(reach)} м, отражённой ≈ ${Math.max(1, Math.round(reach / 2.5))} м` };
+      reach: hss ? 'в HSS мощность падает в разы: держись ближе 2–3 м' : indoor ? `прямо ≈ ${Math.round(reach)} м, отражённой ≈ ${Math.max(1, Math.round(reach / 2.5))} м` : `прямо ≈ ${Math.round(reach)} м` };
   }
 
   // Надевать ли вспышку: need — обязательно, helps — по желанию, станет лучше, no — не нужна.
@@ -224,8 +224,11 @@
     if (!flash || flash.off) {
       if (!useTripod && shot.t > 1 / 50 && !warns.length) warns.push(`${fmtT(shot.t)} с рук — на грани. Упрись локтями, делай серию из 3 кадров.`);
     }
+    // Штатив имеет смысл только для неподвижной сцены; советуем, когда с рук приходится задирать ISO или тянуть shutter speed.
+    const tripodUseful = !S.moving || L.id === 'dark';
+    const tripodRec = tripodUseful && !useTripod && (!flash || flash.off) && (base.iso >= 1600 || base.t > 1 / 50);
     return {
-      light: L, sit: S, advice, N: shot.N, t: shot.t, iso: shot.iso, flash, tripod: useTripod,
+      light: L, sit: S, advice, N: shot.N, t: shot.t, iso: shot.iso, flash, tripod: useTripod, tripodUseful, tripodRec,
       bias: L.bias > 0 ? (['portrait', 'group', 'family'].includes(S.id) ? L.bias : 0) : (L.bias || 0),
       wb: L.wb, af: useTripod && !S.moving ? 'Ручной фокус по увеличению ×10 (или ONE SHOT, затем MF)' : S.af,
       drive: S.drive, meter: S.meter, notes, warns,
@@ -333,7 +336,7 @@
       'ISO выше — торшер и комната ярче. Главный рычаг. Лица не пересветятся: E-TTL сама уменьшит мощность вспышки.',
       'Shutter speed длиннее (1/60 вместо 1/125) — действует как ISO. Если люди не бегают: лица всё равно заморозит вспышка.',
       'FEC в минус (−2/3…−1) — вспышка слабее, лампы заметнее.',
-      'White balance Tungsten light — тёплый тон торшера остаётся, но не уходит в оранжевый.',
+      'White balance Cloudy — тёплый тон торшера остаётся, как видят глаза. Tungsten light его вычищает до белого и холодного.',
     ],
     cozyHint: 'Начни с ISO и FEC: торшер не светится — ISO выше; вспышку всё ещё видно — FEC дальше в минус.',
     fix: [
